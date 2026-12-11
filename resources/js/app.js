@@ -104,3 +104,18 @@ document.querySelectorAll('form[data-once]').forEach((form) => {
 document.querySelectorAll('select[data-autosubmit]').forEach((select) => {
     select.addEventListener('change', () => select.form.submit());
 });
+
+// Tutup menu profil saat klik di luar area menu atau tekan Escape.
+const profileMenu = document.querySelector('[data-profile-menu]');
+if (profileMenu) {
+    document.addEventListener('click', (event) => {
+        if (profileMenu.open && !profileMenu.contains(event.target)) {
+            profileMenu.open = false;
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && profileMenu.open) {
+            profileMenu.open = false;
+        }
+    });
+}

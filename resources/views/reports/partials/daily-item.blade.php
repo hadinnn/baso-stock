@@ -1,7 +1,10 @@
 @php($unit = $summary->item->unit->abbreviation)
 <section class="card">
     <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-gray-200 px-4 py-3">
-        <h2 class="font-semibold">{{ $summary->item->name }} <span class="text-sm font-normal text-gray-600">· {{ $summary->item->category->name }}</span></h2>
+        <h2 class="font-semibold">
+            {{ $summary->item->name }}
+            <span class="text-sm font-normal text-gray-600">· {{ $summary->item->category->name }}@if ($showBranch ?? false) · {{ $summary->branch->name }}@endif</span>
+        </h2>
         <span class="text-sm text-gray-700">Stok akhir <strong class="tabular-nums">{{ qty($summary->closing_qty) }} {{ $unit }}</strong></span>
     </div>
 

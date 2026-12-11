@@ -16,39 +16,47 @@ class DailyReportService
     /**
      * @return array{date: CarbonImmutable, closed: bool, rows: Collection<int, array<string, mixed>>}
      */
-    public function build(int $branchId, CarbonImmutable $date): array
+    public function build(?int $branchId, CarbonImmutable $date): array
     {
         $this->summaries->ensureForBranch($branchId);
 
         $summaries = DailyStockSummary::query()
-            ->with('item.unit', 'item.category')
-            ->where('branch_id', $branchId)
+            ->with('item.unit', 'item.category', 'branch')
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
             ->where('summary_date', $date->toDateString())
             ->get()
-            ->sortBy(fn ($s) => $s->item->category->name.'|'.$s->item->name);
+            ->sortBy(fn ($s) => $s->branch->name.'|'.$s->item->category->name.'|'.$s->item->name);
 
         $start = $date->startOfDay();
         $end = $date->endOfDay();
 
         $transactionLines = StockTransactionItem::query()
             ->with(['transaction.recorder', 'movements' => fn ($q) => $q->whereIn('movement_type', ['in', 'out'])])
-            ->whereHas('transaction', fn ($q) => $q->where('branch_id', $branchId)->whereBetween('transacted_at', [$start, $end]))
+            ->whereHas('transaction', fn ($q) => $q
+                ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+                ->whereBetween('transacted_at', [$start, $end]))
             ->get()
             ->sortBy(fn ($line) => $line->transaction->transacted_at)
-            ->groupBy('item_id');
+            ->groupBy(fn ($line) => $line->transaction->branch_id.'|'.$line->item_id);
 
         $adjustments = StockAdjustment::with('actor')
-            ->where('branch_id', $branchId)->whereBetween('adjusted_at', [$start, $end])
-            ->orderBy('adjusted_at')->get()->groupBy('item_id');
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->whereBetween('adjusted_at', [$start, $end])
+            ->orderBy('adjusted_at')->get()
+            ->groupBy(fn ($adj) => $adj->branch_id.'|'.$adj->item_id);
 
         return [
             'date' => $date,
             'closed' => BusinessDay::isClosed($date),
-            'rows' => $summaries->map(fn (DailyStockSummary $s) => [
-                'summary' => $s,
-                'lines' => $transactionLines->get($s->item_id, collect()),
-                'adjustments' => $adjustments->get($s->item_id, collect()),
-            ])->values(),
+            'rows' => $summaries->map(function (DailyStockSummary $s) use ($transactionLines, $adjustments) {
+                $key = $s->branch_id.'|'.$s->item_id;
+
+                return [
+                    'summary' => $s,
+                    'lines' => $transactionLines->get($key, collect()),
+                    'adjustments' => $adjustments->get($key, collect()),
+                ];
+            })->values(),
         ];
     }
 }

@@ -33,20 +33,24 @@ class ReportController extends Controller
         return view('reports.daily', [
             'date' => $date,
             'branch' => $branchId ? Branch::find($branchId) : null,
-            'report' => $branchId ? $this->daily->build($branchId, $date) : null,
+            'report' => $this->daily->build($branchId, $date),
             'canExport' => Gate::allows('export-reports'),
+            'showBranch' => $branchId === null,
         ]);
     }
 
     public function dailyDownload(Request $request): Response
     {
         $date = $this->dateFrom($request);
-        $branchId = BranchContext::requireId();
+        $branchId = BranchContext::currentId();
 
         ActivityLogger::record('report.export', "Mengunduh Laporan Harian Stok {$date->toDateString()}.");
 
         return $this->pdf('reports.pdf.daily', [
-            'report' => $this->daily->build($branchId, $date), 'branch' => Branch::find($branchId), 'date' => $date,
+            'report' => $this->daily->build($branchId, $date),
+            'branch' => $branchId ? Branch::find($branchId) : null,
+            'date' => $date,
+            'showBranch' => $branchId === null,
         ], "laporan-harian-stok-{$date->toDateString()}.pdf", 'portrait');
     }
 

@@ -140,4 +140,28 @@ class AccessTest extends TestCase
         $this->actingAs($pic)->get('/laporan/harian')->assertOk()->assertSee('Tepung');
         $this->actingAs($pic)->get('/')->assertOk();
     }
+
+    public function test_owner_can_download_all_pdf_reports_in_all_branches_and_single_branch_mode(): void
+    {
+        $branch = $this->branch();
+        $owner = $this->user('owner');
+        $item = $this->item($branch, 'Daging', 50);
+
+        app(StockService::class)->post($this->user('pic', $branch), $branch->id, [
+            'type' => 'in', 'transacted_at' => BusinessDay::now(), 'counterparty_name' => 'Supplier', 'receiver_name' => 'Gudang',
+            'items' => [['item_id' => $item->id, 'quantity' => 10]],
+        ]);
+
+        // Mode Semua Cabang (default Owner)
+        $this->actingAs($owner)->get('/laporan/harian')->assertOk()->assertSee('Unduh PDF')->assertSee('Daging');
+        foreach (['/laporan/harian/unduh', '/laporan/stok/unduh', '/laporan/mutasi/unduh'] as $url) {
+            $this->actingAs($owner)->get($url)->assertOk()->assertHeader('content-type', 'application/pdf');
+        }
+
+        // Mode satu cabang
+        $this->actingAs($owner)->post('/cabang-aktif', ['branch' => (string) $branch->id])->assertRedirect();
+        foreach (['/laporan/harian/unduh', '/laporan/stok/unduh', '/laporan/mutasi/unduh'] as $url) {
+            $this->actingAs($owner)->get($url)->assertOk()->assertHeader('content-type', 'application/pdf');
+        }
+    }
 }
