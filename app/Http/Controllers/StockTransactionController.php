@@ -7,6 +7,7 @@ use App\Http\Requests\TransactionRequest;
 use App\Models\Category;
 use App\Models\StockBalance;
 use App\Models\StockTransaction;
+use App\Models\TransactionRequest as TransactionChangeRequest;
 use App\Models\User;
 use App\Services\StockService;
 use App\Support\BranchContext;
@@ -85,7 +86,15 @@ class StockTransactionController extends Controller
     {
         $transaction->load('recorder', 'voider', 'branch', 'items.item', 'items.movements');
 
-        return view('transactions.show', ['transaction' => $transaction]);
+        $pendingRequest = TransactionChangeRequest::query()
+            ->where('stock_transaction_id', $transaction->id)
+            ->where('status', TransactionChangeRequest::STATUS_PENDING)
+            ->first();
+
+        return view('transactions.show', [
+            'transaction' => $transaction,
+            'pendingRequest' => $pendingRequest,
+        ]);
     }
 
     public function void(StockCorrectionRequest $request, StockTransaction $transaction, StockService $stock): RedirectResponse

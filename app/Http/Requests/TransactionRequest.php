@@ -23,7 +23,7 @@ class TransactionRequest extends FormRequest
             'transacted_at' => ['required', 'date_format:'.self::TIME_FORMAT],
             'counterparty_name' => ['required', 'string', 'max:100'],
             'receiver_name' => ['required', 'string', 'max:100'],
-            'notes' => [Rule::requiredIf($this->input('type') === 'out'), 'nullable', 'string', 'max:1000'],
+            'notes' => ['nullable', 'string', 'max:1000'],
             'items' => ['required', 'array', 'min:1', 'max:100'],
             'items.*.item_id' => ['required', 'integer', 'distinct', Rule::exists('items', 'id')->where('is_active', true)],
             'items.*.quantity' => ['required', 'numeric', 'gt:0', 'max:999999999'],

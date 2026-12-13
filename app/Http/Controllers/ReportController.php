@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Branch;
 use App\Models\Category;
 use App\Models\Item;
+use App\Models\StockTransaction;
 use App\Models\User;
 use App\Services\ActivityLogger;
 use App\Services\DailyReportService;
@@ -43,14 +44,24 @@ class ReportController extends Controller
     {
         $date = $this->dateFrom($request);
         $branchId = BranchContext::currentId();
+        $isPic = $request->user()->isPic();
+        $report = $this->daily->build($branchId, $date);
+
+        if ($isPic) {
+            $report['rows'] = $report['rows']
+                ->filter(fn ($row) => $row['lines']->isNotEmpty())
+                ->map(fn ($row) => [...$row, 'adjustments' => collect()])
+                ->values();
+        }
 
         ActivityLogger::record('report.export', "Mengunduh Laporan Harian Stok {$date->toDateString()}.");
 
         return $this->pdf('reports.pdf.daily', [
-            'report' => $this->daily->build($branchId, $date),
+            'report' => $report,
             'branch' => $branchId ? Branch::find($branchId) : null,
             'date' => $date,
             'showBranch' => $branchId === null,
+            'picOnly' => $isPic,
         ], "laporan-harian-stok-{$date->toDateString()}.pdf", 'portrait');
     }
 
@@ -68,11 +79,30 @@ class ReportController extends Controller
     public function stockDownload(Request $request): Response
     {
         $filters = $request->validate(['category_id' => ['nullable', 'integer'], 'q' => ['nullable', 'string', 'max:100']]);
+        $isPic = $request->user()->isPic();
+        $query = $this->reports->stockReport($filters);
+        $todayTransactions = collect();
+
+        if ($isPic) {
+            $today = BusinessDay::today();
+            $todayTransactions = StockTransaction::query()
+                ->with('items.item', 'items.movements', 'recorder')
+                ->whereBetween('transacted_at', [$today->startOfDay(), $today->endOfDay()])
+                ->orderBy('transacted_at')->orderBy('id')
+                ->get();
+
+            $involvedIds = $todayTransactions->flatMap(fn ($t) => $t->items->pluck('item_id'))->unique()->values();
+            $query->whereIn('stock_balances.item_id', $involvedIds->isEmpty() ? [-1] : $involvedIds);
+        }
+
         ActivityLogger::record('report.export', 'Mengunduh laporan stok akhir.');
 
         return $this->pdf('reports.pdf.stock', [
-            'balances' => $this->reports->stockReport($filters)->get(), 'generatedAt' => BusinessDay::now(),
+            'balances' => $query->get(),
+            'generatedAt' => BusinessDay::now(),
             'showBranch' => BranchContext::currentId() === null,
+            'picOnly' => $isPic,
+            'todayTransactions' => $todayTransactions,
         ], 'laporan-stok-akhir-'.BusinessDay::today()->toDateString().'.pdf', 'portrait');
     }
 

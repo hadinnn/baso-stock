@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Item extends Model
 {
-    protected $fillable = ['category_id', 'unit_id', 'name', 'allow_decimal', 'is_active', 'created_by', 'updated_by'];
+    protected $fillable = ['category_id', 'unit_id', 'distributor_id', 'name', 'allow_decimal', 'is_active', 'created_by', 'updated_by'];
 
     protected function casts(): array
     {
@@ -23,6 +23,11 @@ class Item extends Model
     public function unit(): BelongsTo
     {
         return $this->belongsTo(Unit::class);
+    }
+
+    public function distributor(): BelongsTo
+    {
+        return $this->belongsTo(Distributor::class);
     }
 
     public function balances(): HasMany

@@ -5,11 +5,13 @@ use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\BranchSwitchController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DistributorController;
 use App\Http\Controllers\ItemBranchController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockCorrectionController;
 use App\Http\Controllers\StockTransactionController;
+use App\Http\Controllers\TransactionRequestController;
 use App\Http\Controllers\UserActionController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -49,6 +51,21 @@ Route::middleware('auth')->group(function () {
     Route::post('/transaksi/{transaction}/batal', [StockTransactionController::class, 'void'])
         ->middleware('can:manage-stock')->name('transactions.void');
 
+    Route::middleware('can:request-transaction-change')->group(function () {
+        Route::get('/transaksi/{transaction}/ajukan-edit', [TransactionRequestController::class, 'createEdit'])->name('requests.edit.create');
+        Route::post('/transaksi/{transaction}/ajukan-edit', [TransactionRequestController::class, 'storeEdit'])->name('requests.edit.store');
+        Route::post('/transaksi/{transaction}/ajukan-hapus', [TransactionRequestController::class, 'storeDelete'])->name('requests.delete.store');
+    });
+
+    Route::middleware('can:view-transaction-requests')->prefix('permintaan-izin')->group(function () {
+        Route::get('/', [TransactionRequestController::class, 'index'])->name('requests.index');
+        Route::get('/{transactionRequest}', [TransactionRequestController::class, 'show'])->name('requests.show');
+        Route::post('/{transactionRequest}/setujui', [TransactionRequestController::class, 'approve'])
+            ->middleware('can:review-transaction-requests')->name('requests.approve');
+        Route::post('/{transactionRequest}/tolak', [TransactionRequestController::class, 'reject'])
+            ->middleware('can:review-transaction-requests')->name('requests.reject');
+    });
+
     Route::middleware('can:manage-stock')->prefix('stok')->group(function () {
         Route::get('/penyesuaian', [StockCorrectionController::class, 'adjustment'])->name('stock.adjustment.create');
         Route::post('/penyesuaian', [StockCorrectionController::class, 'storeAdjustment'])->name('stock.adjustment.store');
@@ -60,11 +77,15 @@ Route::middleware('auth')->group(function () {
         Route::get('/harian', [ReportController::class, 'daily'])->name('reports.daily');
         Route::get('/harian/unduh', [ReportController::class, 'dailyDownload'])->middleware('can:export-reports')->name('reports.daily.download');
 
-        Route::middleware('can:view-stock-report')->get('/stok', [ReportController::class, 'stock'])->name('reports.stock');
-        Route::get('/stok/unduh', [ReportController::class, 'stockDownload'])->middleware('can:export-reports')->name('reports.stock.download');
+        Route::middleware('can:view-stock-report')->group(function () {
+            Route::get('/stok', [ReportController::class, 'stock'])->name('reports.stock');
+            Route::get('/stok/unduh', [ReportController::class, 'stockDownload'])->middleware('can:export-reports')->name('reports.stock.download');
+        });
 
-        Route::middleware('can:view-mutation-report')->get('/mutasi', [ReportController::class, 'mutation'])->name('reports.mutation');
-        Route::get('/mutasi/unduh', [ReportController::class, 'mutationDownload'])->middleware('can:export-reports')->name('reports.mutation.download');
+        Route::middleware('can:view-mutation-report')->group(function () {
+            Route::get('/mutasi', [ReportController::class, 'mutation'])->name('reports.mutation');
+            Route::get('/mutasi/unduh', [ReportController::class, 'mutationDownload'])->middleware('can:export-reports')->name('reports.mutation.download');
+        });
     });
 
     Route::middleware('can:manage-users')->group(function () {
@@ -89,5 +110,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/cabang', [BranchController::class, 'store'])->name('branches.store');
         Route::get('/cabang/{branch}/ubah', [BranchController::class, 'edit'])->name('branches.edit');
         Route::put('/cabang/{branch}', [BranchController::class, 'update'])->name('branches.update');
+    });
+
+    Route::middleware('can:manage-distributors')->group(function () {
+        Route::get('/distributor', [DistributorController::class, 'index'])->name('distributors.index');
+        Route::get('/distributor/baru', [DistributorController::class, 'create'])->name('distributors.create');
+        Route::post('/distributor', [DistributorController::class, 'store'])->name('distributors.store');
+        Route::get('/distributor/{distributor}', [DistributorController::class, 'show'])->name('distributors.show');
+        Route::get('/distributor/{distributor}/ubah', [DistributorController::class, 'edit'])->name('distributors.edit');
+        Route::put('/distributor/{distributor}', [DistributorController::class, 'update'])->name('distributors.update');
     });
 });

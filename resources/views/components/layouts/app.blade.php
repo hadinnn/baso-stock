@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ isset($title) ? $title.' · ' : '' }}BASO STOCK</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b91c1c'/%3E%3Cpath d='M9 12l7-4 7 4v8l-7 4-7-4z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen">
@@ -12,7 +12,10 @@
 
 <div class="min-h-screen lg:flex">
     <aside id="main-nav" data-nav class="fixed inset-x-0 top-14 z-20 hidden max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-gray-200 bg-white shadow-sm lg:sticky lg:top-0 lg:z-auto lg:flex lg:h-screen lg:max-h-none lg:w-64 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r lg:shadow-none">
-        <div class="hidden h-14 items-center border-b border-gray-200 px-5 text-lg font-bold text-red-700 lg:flex">BASO STOCK</div>
+        <div class="hidden h-14 items-center gap-2.5 border-b border-gray-200 px-5 lg:flex">
+            <img src="{{ asset('images/logo.jpg') }}" alt="Logo Baso Solo Swalayan" class="size-8 shrink-0 rounded-full object-contain">
+            <span class="text-lg font-bold text-red-700">BASO STOCK</span>
+        </div>
 
         <nav class="flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Menu utama">
             @include('layouts.nav')
@@ -24,13 +27,26 @@
             <button type="button" class="btn-secondary btn-sm !px-2 lg:hidden" data-nav-toggle aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
                 <x-icon name="menu" />
             </button>
-            <span class="font-semibold text-red-700 lg:hidden">BASO STOCK</span>
+            <span class="flex items-center gap-2 lg:hidden">
+                <img src="{{ asset('images/logo.jpg') }}" alt="Logo Baso Solo Swalayan" class="size-7 shrink-0 rounded-full object-contain">
+                <span class="font-semibold text-red-700">BASO STOCK</span>
+            </span>
 
             @if ($activeBranch)
                 <span class="hidden truncate text-sm font-medium text-gray-700 lg:inline">{{ $activeBranch->name }}</span>
             @endif
 
-            <div class="ml-auto">
+            <div class="ml-auto flex items-center gap-1">
+                @can('review-transaction-requests')
+                    <a href="{{ route('requests.index') }}" class="relative flex size-11 items-center justify-center rounded-md text-gray-700 hover:bg-gray-100" aria-label="Notifikasi permintaan izin ({{ $pendingRequestCount }})">
+                        <x-icon name="bell" />
+                        @if ($pendingRequestCount > 0)
+                            <span class="absolute right-1.5 top-1.5 flex min-w-5 items-center justify-center rounded-full bg-red-700 px-1 text-[11px] font-semibold leading-5 text-white tabular-nums">
+                                {{ $pendingRequestCount > 99 ? '99+' : $pendingRequestCount }}
+                            </span>
+                        @endif
+                    </a>
+                @endcan
                 <x-profile-menu :user="$user" />
             </div>
         </header>

@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Branch;
 use App\Models\Category;
+use App\Models\Distributor;
 use App\Models\Item;
 use App\Models\Unit;
 use App\Models\User;
@@ -98,18 +99,32 @@ class DemoSeeder extends Seeder
         $liter = Unit::where('abbreviation', 'L')->value('id');
         $activation = app(ItemActivationService::class);
 
+        $distBahan = Distributor::firstOrCreate(
+            ['name' => 'DEMO CV Sumber Bahan'],
+            ['location' => 'Pasar Legi, Solo', 'contact' => '0812-3456-7890', 'is_active' => true],
+        );
+        $distPlastik = Distributor::firstOrCreate(
+            ['name' => 'DEMO Toko Plastik Solo'],
+            ['location' => 'Jl. Slamet Riyadi, Solo', 'contact' => '0813-9876-5432', 'is_active' => true],
+        );
+
         $samples = [
-            ['DEMO Daging Sapi', $bahan, $kg, true, 40],
-            ['DEMO Tepung Tapioka', $bahan, $kg, true, null],
-            ['DEMO Plastik Kemasan 1 Kg', $plastik, $pcs, false, 200],
-            ['DEMO Minyak Goreng', $bahan, $liter, true, 12],
-            ['DEMO Plastik Es Batu', $plastik, $pcs, false, 8],
+            ['DEMO Daging Sapi', $bahan, $kg, $distBahan->id, true, 40],
+            ['DEMO Tepung Tapioka', $bahan, $kg, $distBahan->id, true, null],
+            ['DEMO Plastik Kemasan 1 Kg', $plastik, $pcs, $distPlastik->id, false, 200],
+            ['DEMO Minyak Goreng', $bahan, $liter, $distBahan->id, true, 12],
+            ['DEMO Plastik Es Batu', $plastik, $pcs, $distPlastik->id, false, 8],
         ];
 
-        foreach ($samples as [$name, $category, $unit, $decimal, $opening]) {
+        foreach ($samples as [$name, $category, $unit, $distributorId, $decimal, $opening]) {
             $item = Item::firstOrCreate(['name' => $name], [
-                'category_id' => $category, 'unit_id' => $unit, 'allow_decimal' => $decimal, 'is_active' => true, 'created_by' => $owner->id,
+                'category_id' => $category, 'unit_id' => $unit, 'distributor_id' => $distributorId,
+                'allow_decimal' => $decimal, 'is_active' => true, 'created_by' => $owner->id,
             ]);
+
+            if (! $item->distributor_id) {
+                $item->update(['distributor_id' => $distributorId]);
+            }
 
             $exists = $item->balances()->withoutGlobalScopes()->where('branch_id', $main->id)->exists();
             if (! $exists) {

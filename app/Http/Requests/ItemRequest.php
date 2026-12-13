@@ -31,6 +31,10 @@ class ItemRequest extends FormRequest
             $rules['unit_id'][] = Rule::in([$item->unit_id]);
         }
 
+        if ($this->user()->isOwner()) {
+            $rules['distributor_id'] = ['required', 'integer', 'exists:distributors,id'];
+        }
+
         return $rules;
     }
 
@@ -41,7 +45,7 @@ class ItemRequest extends FormRequest
 
     public function attributes(): array
     {
-        return ['name' => 'nama barang', 'category_id' => 'kategori', 'unit_id' => 'satuan'];
+        return ['name' => 'nama barang', 'category_id' => 'kategori', 'unit_id' => 'satuan', 'distributor_id' => 'distributor'];
     }
 
     protected function prepareForValidation(): void

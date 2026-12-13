@@ -2,19 +2,37 @@
 <html lang="id"><head><meta charset="utf-8">@include('reports.pdf.style')</head>
 <body>
 <h1>Laporan Harian Stok — BASO STOCK</h1>
-<p class="meta">{{ $branch ? $branch->name : 'Semua Cabang' }} · {{ dt($date, 'l, d F Y') }} · Status hari: {{ $report['closed'] ? 'Ditutup' : 'Berjalan' }}</p>
+<p class="meta">
+    {{ $branch ? $branch->name : 'Semua Cabang' }} · {{ dt($date, 'l, d F Y') }} · Status hari: {{ $report['closed'] ? 'Ditutup' : 'Berjalan' }}
+    @if ($picOnly ?? false) · Khusus barang yang terlibat transaksi hari ini @endif
+</p>
+@if ($report['rows']->isEmpty())
+    <p>Tidak ada transaksi pada tanggal ini.</p>
+@else
 <table>
-    <thead><tr>@if ($showBranch ?? false)<th>Cabang</th>@endif<th>Barang</th><th class="num">Stok awal</th><th>Sumber</th><th class="num">Penambahan</th><th class="num">Pengurangan</th><th class="num">Penyesuaian</th><th class="num">Stok akhir</th></tr></thead>
+    <thead>
+        <tr>
+            @if ($showBranch ?? false)<th>Cabang</th>@endif
+            <th>Barang</th>
+            <th class="num">Stok awal</th>
+            @unless ($picOnly ?? false)<th>Sumber</th>@endunless
+            <th class="num">Penambahan</th>
+            <th class="num">Pengurangan</th>
+            @unless ($picOnly ?? false)<th class="num">Penyesuaian</th>@endunless
+            <th class="num">Stok akhir</th>
+        </tr>
+    </thead>
     <tbody>
     @foreach ($report['rows'] as $row)
         @php($s = $row['summary'])
         <tr>
             @if ($showBranch ?? false)<td>{{ $s->branch->name }}</td>@endif
             <td>{{ $s->item->name }} ({{ $s->item->unit->abbreviation }})</td>
-            <td class="num">{{ qty($s->opening_qty) }}</td><td>{{ $s->openingSourceLabel() }}</td>
+            <td class="num">{{ qty($s->opening_qty) }}</td>
+            @unless ($picOnly ?? false)<td>{{ $s->openingSourceLabel() }}</td>@endunless
             <td class="num">{{ qty($s->total_in) }} ({{ $s->count_in }}x)</td>
             <td class="num">{{ qty($s->total_out) }} ({{ $s->count_out }}x)</td>
-            <td class="num">{{ qty($s->total_adjustment) }} ({{ $s->count_adjustment }}x)</td>
+            @unless ($picOnly ?? false)<td class="num">{{ qty($s->total_adjustment) }} ({{ $s->count_adjustment }}x)</td>@endunless
             <td class="num">{{ qty($s->closing_qty) }}</td>
         </tr>
     @endforeach
@@ -50,4 +68,5 @@
         </table>
     @endif
 @endforeach
+@endif
 </body></html>

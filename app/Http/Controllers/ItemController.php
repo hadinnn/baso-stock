@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ItemRequest;
 use App\Models\Category;
+use App\Models\Distributor;
 use App\Models\Item;
 use App\Models\OpeningStock;
 use App\Models\StockBalance;
@@ -25,8 +26,10 @@ class ItemController extends Controller
             'status' => ['nullable', 'in:active,inactive'],
         ]);
 
+        $showDistributor = $request->user()->isOwner();
+
         $items = Item::query()
-            ->with('category', 'unit')
+            ->with($showDistributor ? ['category', 'unit', 'distributor'] : ['category', 'unit'])
             ->when($filters['q'] ?? null, fn ($q, $text) => $q->where('name', 'like', "%{$text}%"))
             ->when($filters['category_id'] ?? null, fn ($q, $id) => $q->where('category_id', $id))
             ->when($filters['status'] ?? null, fn ($q, $s) => $q->where('is_active', $s === 'active'))
@@ -47,7 +50,7 @@ class ItemController extends Controller
 
         return view('items.index', [
             'items' => $items, 'balances' => $balances, 'unconfirmed' => $unconfirmed, 'filters' => $filters,
-            'categories' => Category::orderBy('name')->get(), 'branchId' => $branchId,
+            'categories' => Category::orderBy('name')->get(), 'branchId' => $branchId, 'showDistributor' => $showDistributor,
         ]);
     }
 
@@ -71,12 +74,12 @@ class ItemController extends Controller
     {
         Gate::authorize('manage-items');
 
-        return view('items.form', ['item' => $item, 'unitLocked' => $item->hasMovements(), ...$this->formOptions()]);
+        return view('items.form', ['item' => $item, 'unitLocked' => $item->hasMovements(), ...$this->formOptions($item)]);
     }
 
     public function update(ItemRequest $request, Item $item): RedirectResponse
     {
-        $old = $item->only(['name', 'category_id', 'unit_id', 'allow_decimal']);
+        $old = $item->only(['name', 'category_id', 'unit_id', 'distributor_id', 'allow_decimal']);
         $item->update([...$request->validated(), 'updated_by' => $request->user()->id]);
 
         ActivityLogger::record('item.update', "Mengubah barang {$item->name}.", $item, ['old' => $old, 'new' => $item->only(array_keys($old))]);
@@ -95,8 +98,21 @@ class ItemController extends Controller
         return back()->with('success', $item->is_active ? 'Barang diaktifkan.' : 'Barang dinonaktifkan.');
     }
 
-    private function formOptions(): array
+    private function formOptions(?Item $item = null): array
     {
-        return ['categories' => Category::orderBy('name')->get(), 'units' => Unit::orderBy('name')->get(), 'unitLocked' => false];
+        $isOwner = auth()->user()?->isOwner() ?? false;
+
+        return [
+            'categories' => Category::orderBy('name')->get(),
+            'units' => Unit::orderBy('name')->get(),
+            'distributors' => $isOwner
+                ? Distributor::query()
+                    ->where('is_active', true)
+                    ->when($item?->distributor_id, fn ($q, $id) => $q->orWhere('id', $id))
+                    ->orderBy('name')->get()
+                : collect(),
+            'showDistributor' => $isOwner,
+            'unitLocked' => false,
+        ];
     }
 }

@@ -19,6 +19,11 @@
 <a href="{{ route('transactions.index') }}" class="nav-link" @if (request()->routeIs('transactions.index', 'transactions.show')) aria-current="page" @endif>
     <x-icon name="history" /> Riwayat transaksi
 </a>
+@can('request-transaction-change')
+    <a href="{{ route('requests.index') }}" class="nav-link" @if (request()->routeIs('requests.*')) aria-current="page" @endif>
+        <x-icon name="bell" /> Permintaan saya
+    </a>
+@endcan
 @can('manage-stock')
     <a href="{{ route('stock.opening.create') }}" class="nav-link" @if (request()->routeIs('stock.opening.*')) aria-current="page" @endif>
         <x-icon name="clipboard" /> Stok awal hari ini
@@ -43,7 +48,7 @@
     </a>
 @endcan
 
-@canany(['manage-users', 'view-logs', 'manage-branches'])
+@canany(['manage-users', 'view-logs', 'manage-branches', 'manage-distributors'])
     <p class="px-3 pb-1 pt-4 text-xs font-semibold uppercase tracking-wide text-gray-600">Pengelolaan</p>
 @endcanany
 @can('manage-users')
@@ -59,5 +64,19 @@
 @can('manage-branches')
     <a href="{{ route('branches.index') }}" class="nav-link" @if (request()->routeIs('branches.*')) aria-current="page" @endif>
         <x-icon name="store" /> Cabang
+    </a>
+@endcan
+@can('manage-distributors')
+    <a href="{{ route('distributors.index') }}" class="nav-link" @if (request()->routeIs('distributors.*')) aria-current="page" @endif>
+        <x-icon name="truck" /> Distributor
+    </a>
+@endcan
+@can('review-transaction-requests')
+    <a href="{{ route('requests.index') }}" class="nav-link" @if (request()->routeIs('requests.*')) aria-current="page" @endif>
+        <x-icon name="bell" />
+        <span class="flex-1">Persetujuan</span>
+        @if (($pendingRequestCount ?? 0) > 0)
+            <span class="rounded bg-red-700 px-1.5 py-0.5 text-xs font-semibold text-white tabular-nums">{{ $pendingRequestCount }}</span>
+        @endif
     </a>
 @endcan

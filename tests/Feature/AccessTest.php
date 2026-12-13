@@ -48,16 +48,18 @@ class AccessTest extends TestCase
         $this->assertFalse($user->fresh()->must_change_password);
     }
 
-    public function test_pic_cannot_open_restricted_urls_or_download(): void
+    public function test_pic_cannot_open_restricted_urls_but_can_download_accessible_reports(): void
     {
         $pic = $this->user('pic', $this->branch());
 
-        foreach (['/barang/baru', '/pengguna', '/log', '/cabang', '/laporan/mutasi', '/stok/penyesuaian', '/laporan/harian/unduh', '/laporan/stok/unduh'] as $url) {
+        foreach (['/barang/baru', '/pengguna', '/log', '/cabang', '/laporan/mutasi', '/laporan/mutasi/unduh', '/stok/penyesuaian'] as $url) {
             $this->actingAs($pic)->get($url)->assertForbidden();
         }
 
-        $this->actingAs($pic)->get('/laporan/harian')->assertOk();
-        $this->actingAs($pic)->get('/laporan/stok')->assertOk();
+        $this->actingAs($pic)->get('/laporan/harian')->assertOk()->assertSee('Unduh PDF');
+        $this->actingAs($pic)->get('/laporan/stok')->assertOk()->assertSee('Unduh PDF');
+        $this->actingAs($pic)->get('/laporan/harian/unduh')->assertOk()->assertHeader('content-type', 'application/pdf');
+        $this->actingAs($pic)->get('/laporan/stok/unduh')->assertOk()->assertHeader('content-type', 'application/pdf');
         $this->actingAs($pic)->get('/transaksi/in/baru')->assertOk();
     }
 
@@ -71,18 +73,23 @@ class AccessTest extends TestCase
         $this->actingAs($admin)->get('/laporan/mutasi')->assertForbidden();
         $this->actingAs($admin)->get('/stok/penyesuaian')->assertForbidden();
         $this->actingAs($admin)->get('/transaksi/in/baru')->assertForbidden();
-        $this->actingAs($admin)->get('/laporan/harian')->assertOk();
+        $this->actingAs($admin)->get('/laporan/harian')->assertOk()->assertSee('Unduh PDF');
+        $this->actingAs($admin)->get('/laporan/harian/unduh')->assertOk()->assertHeader('content-type', 'application/pdf');
         $this->actingAs($admin)->get('/cabang')->assertForbidden();
     }
 
-    public function test_export_permission_requires_view_reports(): void
+    public function test_admin_can_download_reports_matching_view_access(): void
     {
         $branch = $this->branch();
-        $onlyExport = $this->user('admin', $branch, ['export_reports']);
-        $both = $this->user('admin', $branch, ['view_reports', 'export_reports']);
+        $withoutView = $this->user('admin', $branch);
+        $withView = $this->user('admin', $branch, ['view_reports']);
 
-        $this->actingAs($onlyExport)->get('/laporan/stok/unduh')->assertForbidden();
-        $this->actingAs($both)->get('/laporan/stok/unduh')->assertOk();
+        $this->actingAs($withoutView)->get('/laporan/stok/unduh')->assertForbidden();
+        $this->actingAs($withoutView)->get('/laporan/mutasi/unduh')->assertForbidden();
+
+        foreach (['/laporan/harian/unduh', '/laporan/stok/unduh', '/laporan/mutasi/unduh'] as $url) {
+            $this->actingAs($withView)->get($url)->assertOk()->assertHeader('content-type', 'application/pdf');
+        }
     }
 
     public function test_owner_cannot_record_transactions_and_admin_cannot_manage_admins(): void
@@ -163,5 +170,91 @@ class AccessTest extends TestCase
         foreach (['/laporan/harian/unduh', '/laporan/stok/unduh', '/laporan/mutasi/unduh'] as $url) {
             $this->actingAs($owner)->get($url)->assertOk()->assertHeader('content-type', 'application/pdf');
         }
+    }
+
+    public function test_out_transaction_allows_empty_notes(): void
+    {
+        $branch = $this->branch();
+        $pic = $this->user('pic', $branch);
+        $item = $this->item($branch, 'Tepung', 20);
+
+        $this->actingAs($pic)->post('/transaksi', [
+            'type' => 'out', 'transacted_at' => BusinessDay::now()->format('Y-m-d\TH:i'),
+            'counterparty_name' => 'Andi', 'receiver_name' => 'Dapur', 'notes' => '',
+            'items' => [['item_id' => $item->id, 'quantity' => 2]],
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('stock_transactions', ['recorded_by' => $pic->id, 'type' => 'out', 'notes' => null]);
+    }
+
+    public function test_distributor_is_owner_only_and_clickable_from_items(): void
+    {
+        $branch = $this->branch();
+        $owner = $this->user('owner');
+        $admin = $this->user('admin', $branch, ['manage_items']);
+        $pic = $this->user('pic', $branch);
+        $item = $this->item($branch, 'Daging Sapi', 30);
+
+        $this->actingAs($owner)->post('/distributor', [
+            'name' => 'PT Sumber Daging', 'location' => 'Solo', 'contact' => '08123456789',
+        ])->assertRedirect(route('distributors.index'));
+
+        $distributor = \App\Models\Distributor::where('name', 'PT Sumber Daging')->firstOrFail();
+        $item->update(['distributor_id' => $distributor->id]);
+
+        // Owner wajib memilih distributor saat menambah barang baru.
+        $this->actingAs($owner)->post('/barang', [
+            'name' => 'Gula Pasir', 'category_id' => $item->category_id, 'unit_id' => $item->unit_id,
+        ])->assertSessionHasErrors('distributor_id');
+
+        $this->actingAs($owner)->post('/barang', [
+            'name' => 'Gula Pasir', 'category_id' => $item->category_id, 'unit_id' => $item->unit_id, 'distributor_id' => $distributor->id,
+        ])->assertRedirect();
+
+        // Owner dapat melihat kolom distributor di barang dan membuka detail distributor.
+        $this->actingAs($owner)->get('/barang')->assertOk()->assertSee('Distributor')->assertSee('PT Sumber Daging');
+        $this->actingAs($owner)->get(route('distributors.show', $distributor))
+            ->assertOk()->assertSee('PT Sumber Daging')->assertSee('Solo')->assertSee('08123456789')->assertSee('Daging Sapi');
+
+        // Admin dan PIC tidak dapat mengakses /distributor dan tidak melihat kolom distributor di /barang.
+        foreach ([$admin, $pic] as $nonOwner) {
+            $this->actingAs($nonOwner)->get('/distributor')->assertForbidden();
+            $this->actingAs($nonOwner)->get(route('distributors.show', $distributor))->assertForbidden();
+            $this->actingAs($nonOwner)->get('/barang')->assertOk()->assertDontSee('PT Sumber Daging');
+        }
+    }
+
+    public function test_pic_pdf_only_includes_items_with_transactions_on_that_day(): void
+    {
+        $branch = $this->branch();
+        $pic = $this->user('pic', $branch);
+        $involved = $this->item($branch, 'Tepung Terlibat', 40);
+        $idle = $this->item($branch, 'Garam Tidak Bergerak', 30);
+
+        app(StockService::class)->post($pic, $branch->id, [
+            'type' => 'out', 'transacted_at' => BusinessDay::now(), 'counterparty_name' => 'A', 'receiver_name' => 'B',
+            'items' => [['item_id' => $involved->id, 'quantity' => 5]],
+        ]);
+
+        // Pastikan HTML view PDF untuk PIC hanya memuat barang yang terlibat transaksi hari itu.
+        $captured = [];
+        \Barryvdh\DomPDF\Facade\Pdf::shouldReceive('loadView')
+            ->twice()
+            ->andReturnUsing(function (string $view, array $data) use (&$captured) {
+                $captured[$view] = view($view, $data)->render();
+                $mock = \Mockery::mock(\Barryvdh\DomPDF\PDF::class);
+                $mock->shouldReceive('setPaper')->andReturnSelf();
+                $mock->shouldReceive('download')->andReturn(response('%PDF-1.4', 200, ['Content-Type' => 'application/pdf']));
+
+                return $mock;
+            });
+
+        $this->actingAs($pic)->get('/laporan/harian/unduh')->assertOk();
+        $this->actingAs($pic)->get('/laporan/stok/unduh')->assertOk();
+
+        $this->assertStringContainsString('Tepung Terlibat', $captured['reports.pdf.daily']);
+        $this->assertStringNotContainsString('Garam Tidak Bergerak', $captured['reports.pdf.daily']);
+        $this->assertStringContainsString('Tepung Terlibat', $captured['reports.pdf.stock']);
+        $this->assertStringNotContainsString('Garam Tidak Bergerak', $captured['reports.pdf.stock']);
     }
 }

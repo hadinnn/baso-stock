@@ -7,8 +7,23 @@
                     <button type="button" class="btn-danger" data-dialog-open="void-dialog">Batalkan transaksi</button>
                 @endif
             @endcan
+            @can('request-transaction-change')
+                @if (! $transaction->isVoid() && \App\Support\BusinessDay::isToday($transaction->transacted_at) && ! $pendingRequest)
+                    <a href="{{ route('requests.edit.create', $transaction) }}" class="btn-secondary"><x-icon name="pencil" class="size-4" /> Ajukan edit</a>
+                    <button type="button" class="btn-danger" data-dialog-open="delete-request-dialog"><x-icon name="trash" class="size-4" /> Ajukan hapus</button>
+                @endif
+            @endcan
         </x-slot:actions>
     </x-page-header>
+
+    @if ($pendingRequest)
+        <x-alert type="warning" class="mb-4">
+            Permintaan <strong>{{ strtolower($pendingRequest->actionLabel()) }}</strong> untuk transaksi ini sedang menunggu persetujuan Owner.
+            @can('view-transaction-requests')
+                <a href="{{ route('requests.show', $pendingRequest) }}" class="ml-1 font-medium underline">Lihat permintaan</a>
+            @endcan
+        </x-alert>
+    @endif
 
     @if ($transaction->isVoid())
         <x-alert type="warning" class="mb-4">
@@ -47,6 +62,12 @@
     @can('manage-stock')
         <x-confirm id="void-dialog" title="Batalkan transaksi ini?" :action="route('transactions.void', $transaction)" confirm="Batalkan transaksi" :reason="true">
             Stok akan dikembalikan dan total harian dikurangi. Pembatalan ditolak bila membuat stok minus. Tindakan ini tercatat di log.
+        </x-confirm>
+    @endcan
+
+    @can('request-transaction-change')
+        <x-confirm id="delete-request-dialog" title="Ajukan hapus transaksi?" :action="route('requests.delete.store', $transaction)" confirm="Kirim ke Owner" :reason="true">
+            Permintaan akan dikirim ke Owner. Jika disetujui, transaksi dihapus dan saldo stok dihitung ulang otomatis.
         </x-confirm>
     @endcan
 </x-layouts.app>

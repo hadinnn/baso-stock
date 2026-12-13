@@ -30,7 +30,7 @@
             <table class="rtable">
                 <thead>
                     <tr>
-                        <th>Barang</th><th>Kategori</th><th class="num">Stok</th><th class="num">Minimum</th><th>Status</th><th></th>
+                        <th>Barang</th><th>Kategori</th>@if ($showDistributor)<th>Distributor</th>@endif<th class="num">Stok</th><th class="num">Minimum</th><th>Status</th><th></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -48,6 +48,15 @@
                                 @endif
                             </td>
                             <td data-label="Kategori">{{ $item->category->name }}</td>
+                            @if ($showDistributor)
+                                <td data-label="Distributor">
+                                    @if ($item->distributor)
+                                        <a href="{{ route('distributors.show', $item->distributor) }}" class="font-medium text-red-700 underline">{{ $item->distributor->name }}</a>
+                                    @else
+                                        <span class="text-gray-600">-</span>
+                                    @endif
+                                </td>
+                            @endif
                             <td data-label="Stok" class="num">
                                 @if ($total !== null)
                                     <span class="{{ $balance?->isLow() ? 'font-semibold text-red-700' : '' }}">{{ qty($total) }} {{ $item->unit->abbreviation }}</span>

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Branch;
+use App\Models\TransactionRequest;
 use App\Models\User;
 use App\Support\BranchContext;
 use Carbon\Carbon;
@@ -26,6 +27,9 @@ class AppServiceProvider extends ServiceProvider
             $view->with([
                 'activeBranch' => BranchContext::current($user),
                 'branchOptions' => BranchContext::canSwitch($user) ? Branch::where('is_active', true)->orderBy('name')->get() : collect(),
+                'pendingRequestCount' => $user?->isOwner()
+                    ? TransactionRequest::withoutGlobalScopes()->where('status', TransactionRequest::STATUS_PENDING)->count()
+                    : 0,
             ]);
         });
     }
@@ -38,10 +42,14 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('record-transactions', fn (User $u) => $u->isPic() || ($u->isAdmin() && $u->hasPermission('record_transactions')));
         Gate::define('view-mutation-report', fn (User $u) => $u->hasPermission('view_reports'));
         Gate::define('view-stock-report', fn (User $u) => $u->isPic() || $u->hasPermission('view_reports'));
-        Gate::define('export-reports', fn (User $u) => $u->hasPermission('export_reports'));
+        Gate::define('export-reports', fn (User $u) => $u->isOwner() || $u->isAdmin() || $u->isPic());
         Gate::define('manage-users', fn (User $u) => $u->isOwner() || $u->isAdmin());
         Gate::define('manage-admins', fn (User $u) => $u->isOwner());
         Gate::define('manage-branches', fn (User $u) => $u->isOwner());
+        Gate::define('manage-distributors', fn (User $u) => $u->isOwner());
+        Gate::define('request-transaction-change', fn (User $u) => $u->isPic());
+        Gate::define('review-transaction-requests', fn (User $u) => $u->isOwner());
+        Gate::define('view-transaction-requests', fn (User $u) => $u->isOwner() || $u->isPic());
         Gate::define('view-logs', fn (User $u) => $u->isOwner() || $u->isAdmin());
     }
 }

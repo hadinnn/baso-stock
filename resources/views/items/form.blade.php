@@ -29,6 +29,22 @@
             </x-field>
         </div>
 
+        @if ($showDistributor)
+            <x-field label="Distributor" name="distributor_id">
+                <select id="distributor_id" name="distributor_id" required class="input @error('distributor_id') input-invalid @enderror">
+                    <option value="">Pilih distributor</option>
+                    @foreach ($distributors as $distributor)
+                        <option value="{{ $distributor->id }}" @selected(old('distributor_id', $item->distributor_id) == $distributor->id)>
+                            {{ $distributor->name }}{{ ! $distributor->is_active ? ' (Nonaktif)' : '' }}
+                        </option>
+                    @endforeach
+                </select>
+                @if ($distributors->isEmpty())
+                    <p class="hint">Belum ada distributor aktif. <a href="{{ route('distributors.create') }}" class="font-medium text-red-700 underline">Tambah distributor</a> terlebih dahulu.</p>
+                @endif
+            </x-field>
+        @endif
+
         <label class="flex min-h-11 items-center gap-3 text-sm">
             <input type="checkbox" name="allow_decimal" value="1" class="size-5 accent-red-700" @checked(old('allow_decimal', $item->allow_decimal))>
             <span>Izinkan jumlah desimal (mis. 2,5 kg)</span>

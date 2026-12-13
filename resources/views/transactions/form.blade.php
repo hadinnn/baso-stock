@@ -26,8 +26,8 @@
                     <input id="receiver_name" name="receiver_name" type="text" required maxlength="100"
                            value="{{ old('receiver_name') }}" autocomplete="off" class="input @error('receiver_name') input-invalid @enderror">
                 </x-field>
-                <x-field :label="$isOut ? 'Keterangan (wajib)' : 'Keterangan (opsional)'" name="notes">
-                    <textarea id="notes" name="notes" rows="2" maxlength="1000" @required($isOut) class="input @error('notes') input-invalid @enderror">{{ old('notes') }}</textarea>
+                <x-field label="Keterangan (opsional)" name="notes">
+                    <textarea id="notes" name="notes" rows="2" maxlength="1000" class="input @error('notes') input-invalid @enderror">{{ old('notes') }}</textarea>
                 </x-field>
             </section>
 
