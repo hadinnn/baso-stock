@@ -28,6 +28,11 @@
             <a href="{{ route('password.edit') }}" class="nav-link" @if (request()->routeIs('password.*')) aria-current="page" @endif>
                 <x-icon name="lock" /> Ganti password
             </a>
+            @if ($user->isOwner())
+                <a href="{{ route('owner.recovery-codes.index') }}" class="nav-link" @if (request()->routeIs('owner.recovery-codes.*')) aria-current="page" @endif>
+                    <x-icon name="clipboard" /> Kode pemulihan
+                </a>
+            @endif
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="nav-link w-full text-red-700 hover:bg-red-50">

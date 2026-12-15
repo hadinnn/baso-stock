@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\EditTransactionChangeRequest;
 use App\Models\Item;
+use App\Models\PasswordResetRequest;
 use App\Models\StockBalance;
 use App\Models\StockTransaction;
 use App\Models\TransactionRequest;
@@ -32,7 +33,21 @@ class TransactionRequestController extends Controller
             ->paginate(config('stock.per_page'))
             ->withQueryString();
 
-        return view('requests.index', ['requests' => $requests, 'status' => $status]);
+        $passwordRequests = $user->isOwner()
+            ? PasswordResetRequest::with('user', 'branch', 'reviewer')
+                ->when($status === 'pending', fn ($q) => $q->where('status', PasswordResetRequest::STATUS_PENDING)->where('expires_at', '>', now()))
+                ->when($status === 'approved', fn ($q) => $q->whereIn('status', [PasswordResetRequest::STATUS_APPROVED, PasswordResetRequest::STATUS_COMPLETED]))
+                ->when($status === 'rejected', fn ($q) => $q->where('status', PasswordResetRequest::STATUS_REJECTED))
+                ->latest('id')
+                ->limit(25)
+                ->get()
+            : collect();
+
+        return view('requests.index', [
+            'requests' => $requests,
+            'passwordRequests' => $passwordRequests,
+            'status' => $status,
+        ]);
     }
 
     public function show(Request $request, TransactionRequest $transactionRequest): View

@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Branch;
+use App\Models\PasswordResetRequest;
 use App\Models\TransactionRequest;
 use App\Models\User;
 use App\Support\BranchContext;
@@ -29,6 +30,7 @@ class AppServiceProvider extends ServiceProvider
                 'branchOptions' => BranchContext::canSwitch($user) ? Branch::where('is_active', true)->orderBy('name')->get() : collect(),
                 'pendingRequestCount' => $user?->isOwner()
                     ? TransactionRequest::withoutGlobalScopes()->where('status', TransactionRequest::STATUS_PENDING)->count()
+                        + PasswordResetRequest::where('status', PasswordResetRequest::STATUS_PENDING)->where('expires_at', '>', now())->count()
                     : 0,
             ]);
         });

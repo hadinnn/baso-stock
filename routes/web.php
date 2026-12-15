@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActivityLogController;
+use App\Http\Controllers\Auth\PasswordRecoveryController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\BranchController;
 use App\Http\Controllers\BranchSwitchController;
@@ -8,6 +9,8 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DistributorController;
 use App\Http\Controllers\ItemBranchController;
 use App\Http\Controllers\ItemController;
+use App\Http\Controllers\OwnerRecoveryCodeController;
+use App\Http\Controllers\PasswordResetApprovalController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\StockCorrectionController;
 use App\Http\Controllers\StockTransactionController;
@@ -19,12 +22,23 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('guest')->group(function () {
     Route::get('/masuk', [SessionController::class, 'create'])->name('login');
     Route::post('/masuk', [SessionController::class, 'store'])->name('login.store');
+
+    Route::get('/lupa-password', [PasswordRecoveryController::class, 'create'])->name('password.forgot');
+    Route::post('/lupa-password', [PasswordRecoveryController::class, 'storeUserRequest'])->name('password.forgot.store');
+    Route::get('/lupa-password/status', [PasswordRecoveryController::class, 'status'])->name('password.forgot.status');
+    Route::post('/lupa-password/simpan', [PasswordRecoveryController::class, 'completeUserReset'])->name('password.forgot.complete');
+    Route::post('/lupa-password/owner', [PasswordRecoveryController::class, 'recoverOwner'])->name('password.forgot.owner');
 });
 
 Route::middleware('auth')->group(function () {
     Route::post('/keluar', [SessionController::class, 'destroy'])->name('logout');
     Route::get('/ganti-password', [SessionController::class, 'editPassword'])->name('password.edit');
     Route::put('/ganti-password', [SessionController::class, 'updatePassword'])->name('password.update');
+
+    Route::middleware('can:review-transaction-requests')->group(function () {
+        Route::get('/kode-pemulihan', [OwnerRecoveryCodeController::class, 'index'])->name('owner.recovery-codes.index');
+        Route::post('/kode-pemulihan', [OwnerRecoveryCodeController::class, 'store'])->name('owner.recovery-codes.store');
+    });
 
     Route::get('/', DashboardController::class)->name('dashboard');
     Route::post('/cabang-aktif', BranchSwitchController::class)->name('branch.switch');
@@ -64,6 +78,11 @@ Route::middleware('auth')->group(function () {
             ->middleware('can:review-transaction-requests')->name('requests.approve');
         Route::post('/{transactionRequest}/tolak', [TransactionRequestController::class, 'reject'])
             ->middleware('can:review-transaction-requests')->name('requests.reject');
+
+        Route::middleware('can:review-transaction-requests')->prefix('lupa-password')->group(function () {
+            Route::post('/{passwordResetRequest}/setujui', [PasswordResetApprovalController::class, 'approve'])->name('requests.password.approve');
+            Route::post('/{passwordResetRequest}/tolak', [PasswordResetApprovalController::class, 'reject'])->name('requests.password.reject');
+        });
     });
 
     Route::middleware('can:manage-stock')->prefix('stok')->group(function () {
