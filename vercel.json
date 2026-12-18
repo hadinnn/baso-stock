@@ -1,11 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "experimentalServices": {
+  "services": {
     "web": {
-      "runtime": "container",
-      "dockerfile": "Dockerfile.vercel",
-      "routePrefix": "/",
-      "port": 80
+      "entrypoint": "Dockerfile.vercel"
     }
-  }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
 }
