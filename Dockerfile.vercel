@@ -14,7 +14,8 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && update-ca-certificates \
     && rm -rf /var/lib/apt/lists/* \
-    && install-php-extensions pdo_mysql mbstring opcache zip
+    && install-php-extensions pdo_mysql mbstring opcache zip \
+    && printf "opcache.enable=1\nopcache.validate_timestamps=0\nopcache.memory_consumption=128\nopcache.interned_strings_buffer=16\nopcache.max_accelerated_files=10000\n" > /usr/local/etc/php/conf.d/opcache-prod.ini
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 ENV APP_ENV=production \
@@ -34,8 +35,11 @@ COPY --from=assets /app/public/build ./public/build
 COPY Caddyfile /etc/caddy/Caddyfile
 
 # Konfigurasi sengaja tidak di-cache di sini: nilai env baru tersedia saat container berjalan.
+# Route dan view aman di-cache saat build untuk mempercepat setiap request.
 RUN composer dump-autoload --optimize --no-dev \
     && php artisan package:discover --ansi \
+    && php artisan route:cache \
+    && php artisan view:cache \
     && mkdir -p storage/framework/views storage/framework/cache storage/logs bootstrap/cache \
     && chmod -R a+rwX storage bootstrap/cache
 

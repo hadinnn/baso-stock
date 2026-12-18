@@ -24,14 +24,26 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer('components.layouts.app', function ($view) {
             $user = auth()->user();
+            $branchOptions = BranchContext::canSwitch($user)
+                ? Branch::where('is_active', true)->orderBy('name')->get()
+                : collect();
+
+            $activeBranch = $branchOptions->isNotEmpty()
+                ? $branchOptions->firstWhere('id', BranchContext::currentId($user))
+                : BranchContext::current($user);
+
+            $pendingRequestCount = 0;
+            if ($user?->isOwner()) {
+                $pendingRequestCount = (int) \Illuminate\Support\Facades\DB::selectOne(
+                    'SELECT (SELECT COUNT(*) FROM transaction_requests WHERE status = ?) + (SELECT COUNT(*) FROM password_reset_requests WHERE status = ? AND expires_at > ?) AS total',
+                    [TransactionRequest::STATUS_PENDING, PasswordResetRequest::STATUS_PENDING, now()]
+                )->total;
+            }
 
             $view->with([
-                'activeBranch' => BranchContext::current($user),
-                'branchOptions' => BranchContext::canSwitch($user) ? Branch::where('is_active', true)->orderBy('name')->get() : collect(),
-                'pendingRequestCount' => $user?->isOwner()
-                    ? TransactionRequest::withoutGlobalScopes()->where('status', TransactionRequest::STATUS_PENDING)->count()
-                        + PasswordResetRequest::where('status', PasswordResetRequest::STATUS_PENDING)->where('expires_at', '>', now())->count()
-                    : 0,
+                'activeBranch' => $activeBranch,
+                'branchOptions' => $branchOptions,
+                'pendingRequestCount' => $pendingRequestCount,
             ]);
         });
     }
