@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" font-family="Times New Roman, Georgia, serif" fill="#000000">
+  <rect width="960" height="680" fill="#ffffff"/>
+  <defs>
+    <marker id="open-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 6 L 1 11" fill="none" stroke="#000000" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <!-- System Boundary (UML 2.5.1) -->
+  <rect x="210" y="28" width="540" height="624" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+  <text x="480" y="54" text-anchor="middle" font-size="16" font-weight="bold">Sistem Manajemen Stok (BASO STOCK)</text>
+
+  <!-- Actor Left: Owner -->
+  <g stroke="#000000" stroke-width="1.5" fill="none">
+    <circle cx="95" cy="275" r="16"/>
+    <line x1="95" y1="291" x2="95" y2="345"/>
+    <line x1="68" y1="308" x2="122" y2="308"/>
+    <line x1="95" y1="345" x2="73" y2="380"/>
+    <line x1="95" y1="345" x2="117" y2="380"/>
+  </g>
+  <text x="95" y="402" text-anchor="middle" font-size="14" font-weight="bold">Owner</text>
+
+  <!-- Actor Right: PIC / Pegawai -->
+  <g stroke="#000000" stroke-width="1.5" fill="none">
+    <circle cx="865" cy="275" r="16"/>
+    <line x1="865" y1="291" x2="865" y2="345"/>
+    <line x1="838" y1="308" x2="892" y2="308"/>
+    <line x1="865" y1="345" x2="843" y2="380"/>
+    <line x1="865" y1="345" x2="887" y2="380"/>
+  </g>
+  <text x="865" y="402" text-anchor="middle" font-size="14" font-weight="bold">PIC / Pegawai</text>
+
+  <!-- Use Cases (Ovals) -->
+  <g stroke="#000000" stroke-width="1.3" fill="#ffffff" font-size="12.5" text-anchor="middle">
+    <!-- Top shared: Autentikasi -->
+    <ellipse cx="480" cy="96" rx="115" ry="22"/>
+    <text x="480" y="100" stroke="none" fill="#000000">Login &amp; Ganti Password</text>
+
+    <!-- Left column (Owner) -->
+    <ellipse cx="355" cy="164" rx="120" ry="22"/>
+    <text x="355" y="168" stroke="none" fill="#000000">Kelola Akun PIC &amp; Cabang</text>
+
+    <ellipse cx="355" cy="226" rx="120" ry="22"/>
+    <text x="355" y="230" stroke="none" fill="#000000">Kelola Barang &amp; Distributor</text>
+
+    <ellipse cx="355" cy="288" rx="120" ry="22"/>
+    <text x="355" y="292" stroke="none" fill="#000000">Atur Stok Awal &amp; Penyesuaian</text>
+
+    <ellipse cx="355" cy="350" rx="120" ry="22"/>
+    <text x="355" y="354" stroke="none" fill="#000000">Batalkan Transaksi Hari Ini</text>
+
+    <ellipse cx="355" cy="412" rx="120" ry="22"/>
+    <text x="355" y="416" stroke="none" fill="#000000">Setujui/Tolak Izin &amp; Reset</text>
+
+    <ellipse cx="355" cy="474" rx="120" ry="22"/>
+    <text x="355" y="478" stroke="none" fill="#000000">Lihat Log &amp; Kode Pemulihan</text>
+
+    <!-- Right column (PIC & Shared) -->
+    <ellipse cx="615" cy="200" rx="115" ry="22"/>
+    <text x="615" y="204" stroke="none" fill="#000000">Catat Barang Masuk/Keluar</text>
+
+    <ellipse cx="615" cy="276" rx="115" ry="22"/>
+    <text x="615" y="280" stroke="none" fill="#000000">Ajukan Izin Edit/Hapus</text>
+
+    <ellipse cx="615" cy="352" rx="115" ry="22"/>
+    <text x="615" y="356" stroke="none" fill="#000000">Ajukan Lupa Password</text>
+
+    <!-- Bottom shared -->
+    <ellipse cx="480" cy="542" rx="135" ry="22"/>
+    <text x="480" y="546" stroke="none" fill="#000000">Lihat Dashboard &amp; Riwayat</text>
+
+    <ellipse cx="480" cy="606" rx="135" ry="22"/>
+    <text x="480" y="610" stroke="none" fill="#000000">Lihat &amp; Unduh Laporan PDF</text>
+  </g>
+
+  <!-- Associations Owner -->
+  <g stroke="#000000" stroke-width="1.2">
+    <line x1="122" y1="300" x2="365" y2="96"/>
+    <line x1="122" y1="304" x2="235" y2="164"/>
+    <line x1="122" y1="310" x2="235" y2="226"/>
+    <line x1="122" y1="316" x2="235" y2="288"/>
+    <line x1="122" y1="322" x2="235" y2="350"/>
+    <line x1="122" y1="328" x2="235" y2="412"/>
+    <line x1="122" y1="334" x2="235" y2="474"/>
+    <line x1="122" y1="340" x2="345" y2="542"/>
+    <line x1="122" y1="346" x2="345" y2="606"/>
+  </g>
+
+  <!-- Associations PIC -->
+  <g stroke="#000000" stroke-width="1.2">
+    <line x1="838" y1="300" x2="595" y2="96"/>
+    <line x1="838" y1="308" x2="730" y2="200"/>
+    <line x1="838" y1="316" x2="730" y2="276"/>
+    <line x1="838" y1="324" x2="730" y2="352"/>
+    <line x1="838" y1="334" x2="615" y2="542"/>
+    <line x1="838" y1="342" x2="615" y2="606"/>
+  </g>
+
+  <!-- Dashed <<extend>> / <<include>> UML 2.5.1 -->
+  <g stroke="#000000" stroke-width="1.1" stroke-dasharray="5,4" fill="none">
+    <line x1="615" y1="254" x2="615" y2="222" marker-end="url(#open-arrow)"/>
+    <line x1="500" y1="276" x2="475" y2="395" marker-end="url(#open-arrow)"/>
+  </g>
+  <text x="622" y="242" font-size="11" font-style="italic">&lt;&lt;extend&gt;&gt;</text>
+  <text x="488" y="340" font-size="11" font-style="italic">&lt;&lt;include&gt;&gt;</text>
+</svg>

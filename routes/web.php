@@ -118,7 +118,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/pengguna/{user}/reset-password', [UserActionController::class, 'resetPassword'])->name('users.reset');
         Route::post('/pengguna/{user}/buka-kunci', [UserActionController::class, 'unlock'])->name('users.unlock');
         Route::post('/pengguna/{user}/paksa-keluar', [UserActionController::class, 'forceLogout'])->name('users.force-logout');
-        Route::put('/pengguna/{user}/izin', [UserActionController::class, 'permissions'])->name('users.permissions');
     });
 
     Route::get('/log', [ActivityLogController::class, 'index'])->middleware('can:view-logs')->name('logs.index');

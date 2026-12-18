@@ -16,34 +16,30 @@ class UserController extends Controller
     public function index(Request $request): View
     {
         Gate::authorize('viewAny', User::class);
-        $actor = $request->user();
         $f = $request->validate([
-            'q' => ['nullable', 'string', 'max:100'], 'role' => ['nullable', 'in:admin,pic'],
+            'q' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'in:active,inactive,locked'],
         ]);
 
         $users = User::query()->with('branch')
-            ->where('role', '<>', User::ROLE_OWNER)
-            ->when(! $actor->isOwner(), fn ($q) => $q->where('role', User::ROLE_PIC)
-                ->when($actor->branch_id, fn ($q, $id) => $q->where('branch_id', $id)))
+            ->where('role', User::ROLE_PIC)
             ->when($f['q'] ?? null, fn ($q, $t) => $q->where(fn ($q) => $q->where('name', 'like', "%{$t}%")->orWhere('username', 'like', "%{$t}%")))
-            ->when($f['role'] ?? null, fn ($q, $r) => $q->where('role', $r))
             ->when($f['status'] ?? null, fn ($q, $s) => match ($s) {
                 'active' => $q->where('is_active', true),
                 'inactive' => $q->where('is_active', false),
                 'locked' => $q->where('locked_until', '>', now()),
             })
-            ->orderBy('role')->orderBy('name')
+            ->orderBy('name')
             ->paginate(config('stock.per_page'))->withQueryString();
 
         return view('users.index', ['users' => $users, 'filters' => $f]);
     }
 
-    public function create(Request $request): View
+    public function create(): View
     {
         Gate::authorize('manage-users');
 
-        return view('users.form', ['target' => new User(['role' => User::ROLE_PIC]), ...$this->options($request->user())]);
+        return view('users.form', ['target' => new User(['role' => User::ROLE_PIC]), ...$this->options()]);
     }
 
     public function store(UserRequest $request, AccountService $accounts): RedirectResponse
@@ -51,31 +47,26 @@ class UserController extends Controller
         [$user, $password] = $accounts->create($request->user(), $request->validated());
 
         return redirect()->route('users.edit', $user)
-            ->with('success', 'Akun dibuat.')
+            ->with('success', 'Akun PIC dibuat.')
             ->with('temp_password', $password);
     }
 
-    public function edit(Request $request, User $user): View
+    public function edit(User $user): View
     {
         Gate::authorize('manage', $user);
 
-        return view('users.form', ['target' => $user, ...$this->options($request->user())]);
+        return view('users.form', ['target' => $user, ...$this->options()]);
     }
 
     public function update(UserRequest $request, User $user, AccountService $accounts): RedirectResponse
     {
         $accounts->update($request->user(), $user, $request->validated());
 
-        return redirect()->route('users.index')->with('success', 'Akun diperbarui.');
+        return redirect()->route('users.index')->with('success', 'Akun PIC diperbarui.');
     }
 
-    private function options(User $actor): array
+    private function options(): array
     {
-        return [
-            'branches' => Branch::where('is_active', true)->orderBy('name')->get(),
-            'canCreateAdmin' => $actor->isOwner(),
-            'permissionLabels' => User::PERMISSIONS,
-            'fixedBranch' => $actor->isAdmin() ? $actor->branch_id : null,
-        ];
+        return ['branches' => Branch::where('is_active', true)->orderBy('name')->get()];
     }
 }

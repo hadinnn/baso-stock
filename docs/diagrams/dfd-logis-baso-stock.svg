@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" font-family="Times New Roman, Georgia, serif" fill="#000000">
+  <rect width="1100" height="720" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <text x="550" y="28" text-anchor="middle" font-size="16" font-weight="bold">DFD Level 0 (Logis) — Sistem Manajemen Stok BASO STOCK</text>
+
+  <!-- External Entity Left: Owner (Gane & Sarson double border) -->
+  <g transform="translate(24,295)">
+    <rect width="120" height="62" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+    <line x1="6" y1="0" x2="6" y2="62" stroke="#000000" stroke-width="1.1"/>
+    <line x1="0" y1="6" x2="120" y2="6" stroke="#000000" stroke-width="1.1"/>
+    <text x="63" y="38" text-anchor="middle" font-size="14" font-weight="bold">Owner</text>
+  </g>
+
+  <!-- External Entity Right: PIC / Pegawai -->
+  <g transform="translate(956,295)">
+    <rect width="120" height="62" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+    <line x1="6" y1="0" x2="6" y2="62" stroke="#000000" stroke-width="1.1"/>
+    <line x1="0" y1="6" x2="120" y2="6" stroke="#000000" stroke-width="1.1"/>
+    <text x="63" y="38" text-anchor="middle" font-size="13.5" font-weight="bold">PIC / Pegawai</text>
+  </g>
+
+  <!-- Processes (Gane & Sarson rounded rect with header divider) -->
+  <!-- 1.0 Autentikasi -->
+  <g transform="translate(275,60)">
+    <rect width="195" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="195" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="bold">1.0</text>
+    <text x="97" y="40" text-anchor="middle" font-size="12">Autentikasi &amp;</text>
+    <text x="97" y="55" text-anchor="middle" font-size="12">Pemulihan Akun</text>
+  </g>
+
+  <!-- 2.0 Master -->
+  <g transform="translate(275,165)">
+    <rect width="195" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="195" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="bold">2.0</text>
+    <text x="97" y="40" text-anchor="middle" font-size="12">Pengelolaan Master</text>
+    <text x="97" y="55" text-anchor="middle" font-size="12">(Akun, Barang, Distributor)</text>
+  </g>
+
+  <!-- 3.0 Stok Awal & Penyesuaian -->
+  <g transform="translate(275,270)">
+    <rect width="195" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="195" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="bold">3.0</text>
+    <text x="97" y="40" text-anchor="middle" font-size="12">Pengelolaan Stok Awal</text>
+    <text x="97" y="55" text-anchor="middle" font-size="12">&amp; Penyesuaian Stok</text>
+  </g>
+
+  <!-- 4.0 Transaksi Masuk/Keluar -->
+  <g transform="translate(275,375)">
+    <rect width="195" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="195" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="bold">4.0</text>
+    <text x="97" y="40" text-anchor="middle" font-size="12">Pencatatan Transaksi</text>
+    <text x="97" y="55" text-anchor="middle" font-size="12">Barang Masuk &amp; Keluar</text>
+  </g>
+
+  <!-- 5.0 Persetujuan -->
+  <g transform="translate(275,480)">
+    <rect width="195" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="195" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="bold">5.0</text>
+    <text x="97" y="40" text-anchor="middle" font-size="12">Pengajuan &amp; Persetujuan</text>
+    <text x="97" y="55" text-anchor="middle" font-size="12">Edit/Hapus &amp; Reset</text>
+  </g>
+
+  <!-- 6.0 Pelaporan -->
+  <g transform="translate(275,585)">
+    <rect width="195" height="64" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="195" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="97" y="16" text-anchor="middle" font-size="12" font-weight="bold">6.0</text>
+    <text x="97" y="40" text-anchor="middle" font-size="12">Penyusunan Dashboard</text>
+    <text x="97" y="55" text-anchor="middle" font-size="12">&amp; Laporan Stok</text>
+  </g>
+
+  <!-- Data Stores (Gane & Sarson open-ended right rectangle) -->
+  <g transform="translate(610,72)">
+    <polyline points="210,0 0,0 0,40 210,40" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="40" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="bold">D1</text>
+    <text x="123" y="25" text-anchor="middle" font-size="12">Data Pengguna &amp; Cabang</text>
+  </g>
+
+  <g transform="translate(610,177)">
+    <polyline points="210,0 0,0 0,40 210,40" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="40" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="bold">D2</text>
+    <text x="123" y="25" text-anchor="middle" font-size="12">Data Barang &amp; Distributor</text>
+  </g>
+
+  <g transform="translate(610,282)">
+    <polyline points="210,0 0,0 0,40 210,40" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="40" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="bold">D3</text>
+    <text x="123" y="25" text-anchor="middle" font-size="12">Saldo &amp; Ringkasan Harian</text>
+  </g>
+
+  <g transform="translate(610,387)">
+    <polyline points="210,0 0,0 0,40 210,40" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="40" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="bold">D4</text>
+    <text x="123" y="25" text-anchor="middle" font-size="12">Transaksi &amp; Ledger Stok</text>
+  </g>
+
+  <g transform="translate(610,492)">
+    <polyline points="210,0 0,0 0,40 210,40" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="40" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="bold">D5</text>
+    <text x="123" y="25" text-anchor="middle" font-size="12">Permintaan Izin &amp; Log</text>
+  </g>
+
+  <!-- Data Flows: Owner <-> Processes -->
+  <g stroke="#000000" stroke-width="1.15" fill="none">
+    <polyline points="84,295 84,92 275,92" marker-end="url(#arrow)"/>
+    <polyline points="102,295 102,197 275,197" marker-end="url(#arrow)"/>
+    <line x1="144" y1="308" x2="275" y2="308" marker-end="url(#arrow)"/>
+    <polyline points="102,357 102,504 275,504" marker-end="url(#arrow)"/>
+    <polyline points="275,522 84,522 84,357" marker-end="url(#arrow)"/>
+    <polyline points="275,617 58,617 58,357" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="10.5">
+    <text x="114" y="86">Kredensial &amp; kode pemulihan</text>
+    <text x="116" y="191">Data akun, barang, distributor</text>
+    <text x="150" y="302">Stok awal &amp; penyesuaian</text>
+    <text x="116" y="498">Keputusan setujui / tolak</text>
+    <text x="116" y="536">Notifikasi permintaan izin</text>
+    <text x="74" y="633">Dashboard, laporan &amp; log</text>
+  </g>
+
+  <!-- Data Flows: Processes <-> Data Stores -->
+  <g stroke="#000000" stroke-width="1.15" fill="none">
+    <line x1="470" y1="92" x2="610" y2="92" marker-end="url(#arrow)"/>
+    <line x1="470" y1="197" x2="610" y2="197" marker-end="url(#arrow)"/>
+    <line x1="470" y1="302" x2="610" y2="302" marker-end="url(#arrow)"/>
+    <line x1="470" y1="407" x2="610" y2="407" marker-end="url(#arrow)"/>
+    <polyline points="470,394 545,394 545,314 610,314" marker-end="url(#arrow)"/>
+    <line x1="470" y1="512" x2="610" y2="512" marker-end="url(#arrow)"/>
+    <polyline points="610,418 530,418 530,606 470,606" marker-end="url(#arrow)"/>
+    <polyline points="610,322 555,322 555,624 470,624" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="10.5">
+    <text x="480" y="86">Verifikasi &amp; sesi</text>
+    <text x="480" y="191">Simpan master</text>
+    <text x="480" y="296">Perbarui saldo</text>
+    <text x="480" y="401">Catat transaksi</text>
+    <text x="480" y="506">Simpan izin &amp; log</text>
+  </g>
+
+  <!-- Data Flows: PIC <-> Processes -->
+  <g stroke="#000000" stroke-width="1.15" fill="none">
+    <polyline points="1016,295 1016,52 430,52 430,60" marker-end="url(#arrow)"/>
+    <polyline points="996,357 996,458 430,458 430,439" marker-end="url(#arrow)"/>
+    <polyline points="1016,357 1016,560 430,560 430,544" marker-end="url(#arrow)"/>
+    <polyline points="470,636 1046,636 1046,357" marker-end="url(#arrow)"/>
+  </g>
+  <g font-size="10.5">
+    <text x="690" y="46">Kredensial &amp; pengajuan lupa password</text>
+    <text x="680" y="452">Data barang masuk &amp; keluar</text>
+    <text x="680" y="554">Pengajuan izin edit/hapus + alasan</text>
+    <text x="680" y="652">Dashboard ringkas, riwayat &amp; laporan PDF hari ini</text>
+  </g>
+</svg>

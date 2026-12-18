@@ -19,9 +19,9 @@ class AccountService
             'username' => $data['username'],
             'email' => $data['email'] ?? null,
             'password' => $password,
-            'role' => $data['role'],
-            'branch_id' => $data['role'] === User::ROLE_PIC ? $data['branch_id'] : ($data['branch_id'] ?? null),
-            'permissions' => $data['role'] === User::ROLE_ADMIN ? [] : null,
+            'role' => User::ROLE_PIC,
+            'branch_id' => $data['branch_id'],
+            'permissions' => null,
             'must_change_password' => true,
             'created_by' => $actor->id,
         ]);
@@ -89,22 +89,6 @@ class AccountService
         $this->endSessions($target);
 
         ActivityLogger::record('account.force_logout', "Paksa logout akun {$target->username}.", $target, null, $target->branch_id, $actor);
-    }
-
-    public function setPermissions(User $actor, User $target, array $permissions): void
-    {
-        $valid = array_values(array_intersect(array_keys(User::PERMISSIONS), $permissions));
-
-        // export_reports tidak berarti tanpa view_reports.
-        if (! in_array('view_reports', $valid, true)) {
-            $valid = array_values(array_diff($valid, ['export_reports']));
-        }
-
-        $old = $target->permissions ?? [];
-        $target->update(['permissions' => $valid]);
-
-        ActivityLogger::record('user.permissions', "Mengubah izin akun {$target->username}.", $target,
-            ['old' => $old, 'new' => $valid], $target->branch_id, $actor);
     }
 
     public function changeOwnPassword(User $user, string $newPassword): void

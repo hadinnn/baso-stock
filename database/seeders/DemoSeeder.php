@@ -71,7 +71,6 @@ class DemoSeeder extends Seeder
     private function accounts(Branch $main, Branch $second, User $owner): void
     {
         $definitions = [
-            ['demo_admin', 'DEMO Admin', 'admin', null, ['manage_items', 'manage_stock', 'record_transactions', 'view_reports', 'export_reports']],
             ['demo_pic', 'DEMO PIC Pusat', 'pic', $main->id, null],
             ['demo_pic2', 'DEMO PIC Cabang Contoh', 'pic', $second->id, null],
         ];

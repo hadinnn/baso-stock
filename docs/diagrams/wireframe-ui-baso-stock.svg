@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="760" viewBox="0 0 1120 760" font-family="Times New Roman, Georgia, serif" fill="#000000">
+  <rect width="1120" height="760" fill="#ffffff"/>
+  <text x="560" y="28" text-anchor="middle" font-size="16" font-weight="bold">Rancangan Antarmuka (Wireframe Low-Fidelity) — BASO STOCK</text>
+
+  <!-- ==================== SCREEN 1: LOGIN & LUPA PASSWORD ==================== -->
+  <g transform="translate(30,48)">
+    <rect width="515" height="325" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <rect width="515" height="24" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <text x="10" y="16" font-size="11.5" font-weight="bold">A. Halaman Masuk (/masuk) &amp; Lupa Password (/lupa-password)</text>
+
+    <!-- Login Card -->
+    <g transform="translate(152,46)">
+      <circle cx="52" cy="14" r="10" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+      <text x="52" y="18" text-anchor="middle" font-size="8">Logo</text>
+      <text x="122" y="19" text-anchor="middle" font-size="14" font-weight="bold">BASO STOCK</text>
+      <text x="105" y="34" text-anchor="middle" font-size="10">Baso Solo Swalayan</text>
+
+      <rect x="0" y="44" width="210" height="210" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+      <text x="14" y="64" font-size="12" font-weight="bold">Masuk</text>
+      <text x="14" y="84" font-size="10.5">Username</text>
+      <rect x="14" y="89" width="182" height="24" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+      <text x="14" y="130" font-size="10.5">Password</text>
+      <rect x="14" y="135" width="182" height="24" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+      <rect x="14" y="172" width="182" height="26" fill="#000000"/>
+      <text x="105" y="189" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="bold">Masuk</text>
+      <text x="105" y="218" text-anchor="middle" font-size="10" text-decoration="underline">Lupa password?</text>
+      <text x="105" y="236" text-anchor="middle" font-size="9">(Pegawai: Izin Owner | Owner: Kode Pemulihan)</text>
+    </g>
+  </g>
+
+  <!-- ==================== SCREEN 2: DASHBOARD OWNER ==================== -->
+  <g transform="translate(575,48)">
+    <rect width="515" height="325" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <rect width="515" height="24" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <text x="10" y="16" font-size="11.5" font-weight="bold">B. Halaman Dashboard &amp; Navigasi Utama (/)</text>
+
+    <!-- Sidebar -->
+    <rect x="0" y="24" width="128" height="301" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+    <circle cx="20" cy="40" r="8" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="74" y="44" text-anchor="middle" font-size="11" font-weight="bold">BASO STOCK</text>
+    <line x1="0" y1="56" x2="128" y2="56" stroke="#000000" stroke-width="1"/>
+    <g font-size="10">
+      <rect x="8" y="64" width="112" height="20" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+      <text x="16" y="77" font-weight="bold">Dashboard</text>
+      <text x="14" y="100">Barang</text>
+      <text x="14" y="118">Riwayat transaksi</text>
+      <text x="14" y="136">Stok awal &amp; Penyesuaian</text>
+      <text x="14" y="158">Laporan harian stok</text>
+      <text x="14" y="176">Stok akhir &amp; Mutasi</text>
+      <line x1="8" y1="188" x2="120" y2="188" stroke="#000000" stroke-width="0.7" stroke-dasharray="3,2"/>
+      <text x="14" y="204">Pengguna (PIC)</text>
+      <text x="14" y="222">Log aktivitas</text>
+      <text x="14" y="240">Cabang</text>
+      <text x="14" y="258">Distributor</text>
+      <text x="14" y="276">Persetujuan [2]</text>
+    </g>
+
+    <!-- Topbar -->
+    <rect x="128" y="24" width="387" height="32" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+    <text x="140" y="44" font-size="10.5">Cabang: Semua Cabang [v]</text>
+    <!-- Bell + Profile top-right -->
+    <rect x="380" y="30" width="24" height="20" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="392" y="44" text-anchor="middle" font-size="9">! (2)</text>
+    <circle cx="422" cy="40" r="9" fill="#000000"/>
+    <text x="422" y="43" text-anchor="middle" font-size="8.5" fill="#ffffff">BO</text>
+    <text x="468" y="44" text-anchor="middle" font-size="10">Owner [v]</text>
+
+    <!-- Stat Cards -->
+    <rect x="140" y="68" width="114" height="46" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="148" y="84" font-size="9.5">Barang aktif</text>
+    <text x="148" y="104" font-size="14" font-weight="bold">5</text>
+
+    <rect x="264" y="68" width="114" height="46" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="272" y="84" font-size="9.5">Masuk hari ini</text>
+    <text x="272" y="104" font-size="14" font-weight="bold">1 kali</text>
+
+    <rect x="388" y="68" width="114" height="46" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="396" y="84" font-size="9.5">Keluar hari ini</text>
+    <text x="396" y="104" font-size="14" font-weight="bold">2 kali</text>
+
+    <!-- 2 Content Panels -->
+    <rect x="140" y="128" width="176" height="180" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="140" y1="150" x2="316" y2="150" stroke="#000000" stroke-width="0.9"/>
+    <text x="148" y="143" font-size="10" font-weight="bold">Stok &lt;= Minimum</text>
+    <text x="148" y="170" font-size="9.5">Plastik Es Batu ...... 8 / 20 pcs</text>
+    <text x="148" y="190" font-size="9.5">Daging Sapi ........... Aman</text>
+
+    <rect x="326" y="128" width="176" height="180" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="326" y1="150" x2="502" y2="150" stroke="#000000" stroke-width="0.9"/>
+    <text x="334" y="143" font-size="10" font-weight="bold">Aktivitas Terbaru</text>
+    <text x="334" y="170" font-size="9.5">TRX-PST-OUT-0002 (PIC)</text>
+    <text x="334" y="190" font-size="9.5">TRX-PST-IN-0001 (PIC)</text>
+  </g>
+
+  <!-- ==================== SCREEN 3: FORM TRANSAKSI MULTI-ITEM ==================== -->
+  <g transform="translate(30,400)">
+    <rect width="515" height="330" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <rect width="515" height="24" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <text x="10" y="16" font-size="11.5" font-weight="bold">C. Form Transaksi Barang Masuk / Keluar Multi-Item (/transaksi/{type}/baru)</text>
+
+    <text x="18" y="48" font-size="13" font-weight="bold">Catat Barang Keluar</text>
+    <text x="18" y="63" font-size="10">PIC penginput otomatis dari akun login · Tanggal dikunci pada hari ini (WIB)</text>
+
+    <!-- Header fields -->
+    <rect x="18" y="72" width="479" height="92" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="28" y="88" font-size="10">Waktu transaksi (hari ini)</text>
+    <rect x="28" y="92" width="218" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="262" y="88" font-size="10">Pengambil barang (wajib)</text>
+    <rect x="262" y="92" width="222" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+
+    <text x="28" y="130" font-size="10">Penerima (wajib)</text>
+    <rect x="28" y="134" width="218" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="262" y="130" font-size="10">Keterangan (opsional)</text>
+    <rect x="262" y="134" width="222" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+
+    <!-- Multi-item list -->
+    <rect x="18" y="176" width="479" height="106" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <line x1="18" y1="202" x2="497" y2="202" stroke="#000000" stroke-width="0.9"/>
+    <text x="28" y="193" font-size="10.5" font-weight="bold">Daftar Barang</text>
+    <rect x="392" y="180" width="96" height="18" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="440" y="192" text-anchor="middle" font-size="9.5">+ Tambah barang</text>
+
+    <!-- Row 1 -->
+    <rect x="28" y="210" width="286" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="36" y="224" font-size="9.5">Daging Sapi (Stok 47,25 kg) [v]</text>
+    <rect x="324" y="210" width="114" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="332" y="224" font-size="9.5">5,5 kg</text>
+    <rect x="448" y="210" width="38" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="467" y="224" text-anchor="middle" font-size="9.5">Hapus</text>
+
+    <!-- Row 2 -->
+    <rect x="28" y="244" width="286" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="36" y="258" font-size="9.5">Plastik Kemasan 1 Kg (Stok 160 pcs) [v]</text>
+    <rect x="324" y="244" width="114" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="332" y="258" font-size="9.5">20 pcs</text>
+    <rect x="448" y="244" width="38" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="467" y="258" text-anchor="middle" font-size="9.5">Hapus</text>
+
+    <!-- Submit -->
+    <rect x="18" y="294" width="76" height="24" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+    <text x="56" y="310" text-anchor="middle" font-size="10">Batal</text>
+    <rect x="104" y="294" width="128" height="24" fill="#000000"/>
+    <text x="168" y="310" text-anchor="middle" font-size="10" fill="#ffffff" font-weight="bold">Simpan transaksi</text>
+  </g>
+
+  <!-- ==================== SCREEN 4: LAPORAN HARIAN STOK & PDF ==================== -->
+  <g transform="translate(575,400)">
+    <rect width="515" height="330" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <rect width="515" height="24" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <text x="10" y="16" font-size="11.5" font-weight="bold">D. Laporan Harian Stok &amp; Ekspor PDF (/laporan/harian)</text>
+
+    <text x="18" y="48" font-size="13" font-weight="bold">Laporan Harian Stok</text>
+    <rect x="405" y="34" width="92" height="24" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+    <text x="451" y="50" text-anchor="middle" font-size="10" font-weight="bold">Unduh PDF</text>
+
+    <!-- Filter bar -->
+    <rect x="18" y="64" width="136" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="26" y="79" font-size="9.5">15 Desember 2026</text>
+    <rect x="162" y="64" width="76" height="22" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="200" y="79" text-anchor="middle" font-size="9.5">Tampilkan</text>
+    <rect x="248" y="66" width="66" height="18" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <text x="281" y="78" text-anchor="middle" font-size="9">Berjalan</text>
+
+    <!-- Item Summary Card -->
+    <rect x="18" y="98" width="479" height="214" fill="#ffffff" stroke="#000000" stroke-width="1.1"/>
+    <line x1="18" y1="124" x2="497" y2="124" stroke="#000000" stroke-width="0.9"/>
+    <text x="28" y="115" font-size="11" font-weight="bold">Daging Sapi · Bahan</text>
+    <text x="486" y="115" text-anchor="end" font-size="10.5" font-weight="bold">Stok akhir: 47,25 kg</text>
+
+    <g font-size="9.5">
+      <text x="28" y="142">Stok awal (Otomatis)</text><text x="28" y="156" font-weight="bold">40 kg</text>
+      <text x="148" y="142">Penambahan</text><text x="148" y="156" font-weight="bold">+15,5 kg (1 kali)</text>
+      <text x="270" y="142">Pengurangan</text><text x="270" y="156" font-weight="bold">-8,25 kg (1 kali)</text>
+      <text x="392" y="142">Penyesuaian</text><text x="392" y="156" font-weight="bold">0 kg (0 kali)</text>
+    </g>
+
+    <!-- Detail table -->
+    <line x1="18" y1="168" x2="497" y2="168" stroke="#000000" stroke-width="0.9"/>
+    <text x="28" y="184" font-size="10" font-weight="bold">Rincian Transaksi (2)</text>
+    <rect x="28" y="192" width="458" height="104" fill="#ffffff" stroke="#000000" stroke-width="0.9"/>
+    <line x1="28" y1="214" x2="486" y2="214" stroke="#000000" stroke-width="0.9"/>
+    <g font-size="9" font-weight="bold">
+      <text x="34" y="206">Waktu</text><text x="74" y="206">No. Transaksi</text><text x="182" y="206">Jumlah</text><text x="234" y="206">Sebelum</text><text x="286" y="206">Sesudah</text><text x="338" y="206">Penanggung Jawab</text><text x="440" y="206">PIC</text>
+    </g>
+    <g font-size="9">
+      <text x="34" y="232">08:15</text><text x="74" y="232">TRX-PST-IN-0001</text><text x="182" y="232">+15,5</text><text x="234" y="232">40</text><text x="286" y="232">55,5</text><text x="338" y="232">Supplier → Gudang</text><text x="440" y="232">PIC 1</text>
+      <line x1="28" y1="244" x2="486" y2="244" stroke="#000000" stroke-width="0.5"/>
+      <text x="34" y="262">10:30</text><text x="74" y="262">TRX-PST-OUT-0001</text><text x="182" y="262">-8,25</text><text x="234" y="262">55,5</text><text x="286" y="262">47,25</text><text x="338" y="262">Dapur → Gudang</text><text x="440" y="262">PIC 1</text>
+    </g>
+  </g>
+</svg>

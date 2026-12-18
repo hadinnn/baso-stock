@@ -130,7 +130,6 @@ class TransactionRequestTest extends TestCase
     {
         $branch = $this->branch();
         $pic = $this->user('pic', $branch);
-        $admin = $this->user('admin', $branch, ['manage_stock']);
         $item = $this->item($branch, 'Tepung', 20);
 
         $tx = app(StockService::class)->post($pic, $branch->id, [
@@ -142,8 +141,7 @@ class TransactionRequestTest extends TestCase
         $req = TransactionRequest::withoutGlobalScopes()->firstOrFail();
 
         $this->actingAs($pic)->post(route('requests.approve', $req))->assertForbidden();
-        $this->actingAs($admin)->post(route('requests.approve', $req))->assertForbidden();
-        $this->actingAs($admin)->get(route('requests.index'))->assertForbidden();
+        $this->actingAs($pic)->post(route('requests.reject', $req), ['reason' => 'coba tolak'])->assertForbidden();
     }
 
     private function assertReconciliationClean(): void

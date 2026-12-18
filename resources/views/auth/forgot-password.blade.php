@@ -8,7 +8,7 @@
     <div class="mb-4 grid grid-cols-2 gap-2" role="tablist">
         <a href="{{ route('password.forgot', ['tab' => 'user']) }}"
            class="{{ $tab === 'user' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm' }}">
-            Pegawai / Admin
+            Pegawai (PIC)
         </a>
         <a href="{{ route('password.forgot', ['tab' => 'owner']) }}"
            class="{{ $tab === 'owner' ? 'btn-primary btn-sm' : 'btn-secondary btn-sm' }}">

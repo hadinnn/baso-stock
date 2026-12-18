@@ -36,22 +36,21 @@ class AppServiceProvider extends ServiceProvider
         });
     }
 
-    /** Hak akses sesuai tabel PRD 6.4. Owner tidak mencatat transaksi rutin. */
+    /** Hak akses 2 peran: Owner (pengelola utama) dan PIC/Pegawai (pencatat transaksi). */
     private function defineGates(): void
     {
-        Gate::define('manage-items', fn (User $u) => $u->hasPermission('manage_items'));
-        Gate::define('manage-stock', fn (User $u) => $u->hasPermission('manage_stock'));
-        Gate::define('record-transactions', fn (User $u) => $u->isPic() || ($u->isAdmin() && $u->hasPermission('record_transactions')));
-        Gate::define('view-mutation-report', fn (User $u) => $u->hasPermission('view_reports'));
-        Gate::define('view-stock-report', fn (User $u) => $u->isPic() || $u->hasPermission('view_reports'));
-        Gate::define('export-reports', fn (User $u) => $u->isOwner() || $u->isAdmin() || $u->isPic());
-        Gate::define('manage-users', fn (User $u) => $u->isOwner() || $u->isAdmin());
-        Gate::define('manage-admins', fn (User $u) => $u->isOwner());
+        Gate::define('manage-items', fn (User $u) => $u->isOwner());
+        Gate::define('manage-stock', fn (User $u) => $u->isOwner());
+        Gate::define('record-transactions', fn (User $u) => $u->isPic());
+        Gate::define('view-mutation-report', fn (User $u) => $u->isOwner());
+        Gate::define('view-stock-report', fn (User $u) => $u->isOwner() || $u->isPic());
+        Gate::define('export-reports', fn (User $u) => $u->isOwner() || $u->isPic());
+        Gate::define('manage-users', fn (User $u) => $u->isOwner());
         Gate::define('manage-branches', fn (User $u) => $u->isOwner());
         Gate::define('manage-distributors', fn (User $u) => $u->isOwner());
         Gate::define('request-transaction-change', fn (User $u) => $u->isPic());
         Gate::define('review-transaction-requests', fn (User $u) => $u->isOwner());
         Gate::define('view-transaction-requests', fn (User $u) => $u->isOwner() || $u->isPic());
-        Gate::define('view-logs', fn (User $u) => $u->isOwner() || $u->isAdmin());
+        Gate::define('view-logs', fn (User $u) => $u->isOwner());
     }
 }

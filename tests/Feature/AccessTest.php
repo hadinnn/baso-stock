@@ -21,7 +21,7 @@ class AccessTest extends TestCase
         $this->post('/masuk', ['username' => 'budi', 'password' => 'password-123'])->assertSessionHasErrors('username');
         $this->assertGuest();
 
-        $boss = $this->user('admin', $this->branch());
+        $boss = $this->user('owner');
         $this->actingAs($boss)->post(route('users.unlock', $user))->assertRedirect();
         auth()->logout();
 
@@ -63,44 +63,13 @@ class AccessTest extends TestCase
         $this->actingAs($pic)->get('/transaksi/in/baru')->assertOk();
     }
 
-    public function test_admin_without_permissions_manages_pic_but_not_stock_or_reports(): void
-    {
-        $branch = $this->branch();
-        $admin = $this->user('admin', $branch);
-
-        $this->actingAs($admin)->get('/pengguna')->assertOk();
-        $this->actingAs($admin)->get('/laporan/stok')->assertForbidden();
-        $this->actingAs($admin)->get('/laporan/mutasi')->assertForbidden();
-        $this->actingAs($admin)->get('/stok/penyesuaian')->assertForbidden();
-        $this->actingAs($admin)->get('/transaksi/in/baru')->assertForbidden();
-        $this->actingAs($admin)->get('/laporan/harian')->assertOk()->assertSee('Unduh PDF');
-        $this->actingAs($admin)->get('/laporan/harian/unduh')->assertOk()->assertHeader('content-type', 'application/pdf');
-        $this->actingAs($admin)->get('/cabang')->assertForbidden();
-    }
-
-    public function test_admin_can_download_reports_matching_view_access(): void
-    {
-        $branch = $this->branch();
-        $withoutView = $this->user('admin', $branch);
-        $withView = $this->user('admin', $branch, ['view_reports']);
-
-        $this->actingAs($withoutView)->get('/laporan/stok/unduh')->assertForbidden();
-        $this->actingAs($withoutView)->get('/laporan/mutasi/unduh')->assertForbidden();
-
-        foreach (['/laporan/harian/unduh', '/laporan/stok/unduh', '/laporan/mutasi/unduh'] as $url) {
-            $this->actingAs($withView)->get($url)->assertOk()->assertHeader('content-type', 'application/pdf');
-        }
-    }
-
-    public function test_owner_cannot_record_transactions_and_admin_cannot_manage_admins(): void
+    public function test_owner_manages_users_and_cannot_record_transactions(): void
     {
         $owner = $this->user('owner');
-        $admin = $this->user('admin', $this->branch());
-        $other = $this->user('admin', $this->branch());
 
+        $this->actingAs($owner)->get('/pengguna')->assertOk();
         $this->actingAs($owner)->get('/transaksi/in/baru')->assertForbidden();
-        $this->actingAs($admin)->get(route('users.edit', $other))->assertForbidden();
-        $this->actingAs($admin)->get(route('users.edit', $owner))->assertForbidden();
+        $this->actingAs($owner)->get(route('users.edit', $owner))->assertForbidden();
     }
 
     public function test_branch_scope_hides_other_branch_data(): void
@@ -126,7 +95,7 @@ class AccessTest extends TestCase
         $pic = $this->user('pic', $branch);
         \DB::table('sessions')->insert(['id' => 's1', 'user_id' => $pic->id, 'payload' => '', 'last_activity' => time()]);
 
-        $this->actingAs($this->user('admin', $branch))->post(route('users.force-logout', $pic))->assertRedirect();
+        $this->actingAs($this->user('owner'))->post(route('users.force-logout', $pic))->assertRedirect();
 
         $this->assertDatabaseMissing('sessions', ['user_id' => $pic->id]);
     }
@@ -191,7 +160,6 @@ class AccessTest extends TestCase
     {
         $branch = $this->branch();
         $owner = $this->user('owner');
-        $admin = $this->user('admin', $branch, ['manage_items']);
         $pic = $this->user('pic', $branch);
         $item = $this->item($branch, 'Daging Sapi', 30);
 
@@ -216,12 +184,10 @@ class AccessTest extends TestCase
         $this->actingAs($owner)->get(route('distributors.show', $distributor))
             ->assertOk()->assertSee('PT Sumber Daging')->assertSee('Solo')->assertSee('08123456789')->assertSee('Daging Sapi');
 
-        // Admin dan PIC tidak dapat mengakses /distributor dan tidak melihat kolom distributor di /barang.
-        foreach ([$admin, $pic] as $nonOwner) {
-            $this->actingAs($nonOwner)->get('/distributor')->assertForbidden();
-            $this->actingAs($nonOwner)->get(route('distributors.show', $distributor))->assertForbidden();
-            $this->actingAs($nonOwner)->get('/barang')->assertOk()->assertDontSee('PT Sumber Daging');
-        }
+        // PIC tidak dapat mengakses /distributor dan tidak melihat kolom distributor di /barang.
+        $this->actingAs($pic)->get('/distributor')->assertForbidden();
+        $this->actingAs($pic)->get(route('distributors.show', $distributor))->assertForbidden();
+        $this->actingAs($pic)->get('/barang')->assertOk()->assertDontSee('PT Sumber Daging');
     }
 
     public function test_pic_pdf_only_includes_items_with_transactions_on_that_day(): void

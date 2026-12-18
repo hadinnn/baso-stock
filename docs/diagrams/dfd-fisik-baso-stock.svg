@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="740" viewBox="0 0 1120 740" font-family="Times New Roman, Georgia, serif" fill="#000000">
+  <rect width="1120" height="740" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M 0 1 L 9 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <text x="560" y="28" text-anchor="middle" font-size="16" font-weight="bold">DFD Fisik — Implementasi Teknis BASO STOCK (Laravel 12 + MySQL)</text>
+
+  <!-- External Entity Left: Owner -->
+  <g transform="translate(20,305)">
+    <rect width="132" height="74" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+    <line x1="6" y1="0" x2="6" y2="74" stroke="#000000" stroke-width="1.1"/>
+    <line x1="0" y1="6" x2="132" y2="6" stroke="#000000" stroke-width="1.1"/>
+    <text x="69" y="34" text-anchor="middle" font-size="13.5" font-weight="bold">Owner</text>
+    <text x="69" y="52" text-anchor="middle" font-size="11">(Browser Laptop/HP)</text>
+  </g>
+
+  <!-- External Entity Right: PIC -->
+  <g transform="translate(968,305)">
+    <rect width="132" height="74" fill="#ffffff" stroke="#000000" stroke-width="1.6"/>
+    <line x1="6" y1="0" x2="6" y2="74" stroke="#000000" stroke-width="1.1"/>
+    <line x1="0" y1="6" x2="132" y2="6" stroke="#000000" stroke-width="1.1"/>
+    <text x="69" y="34" text-anchor="middle" font-size="13.5" font-weight="bold">PIC / Pegawai</text>
+    <text x="69" y="52" text-anchor="middle" font-size="11">(Browser HP/Laptop)</text>
+  </g>
+
+  <!-- Physical Processes (Program/Module + Route) -->
+  <g transform="translate(260,60)">
+    <rect width="235" height="72" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="235" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="117" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">1.0 Session &amp; RecoveryController</text>
+    <text x="117" y="40" text-anchor="middle" font-size="11.5">Form /masuk &amp; /lupa-password</text>
+    <text x="117" y="57" text-anchor="middle" font-size="11">AuthService, PasswordRecoveryService</text>
+  </g>
+
+  <g transform="translate(260,168)">
+    <rect width="235" height="72" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="235" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="117" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">2.0 Master Controllers (Blade)</text>
+    <text x="117" y="40" text-anchor="middle" font-size="11.5">Form /barang, /distributor, /pengguna</text>
+    <text x="117" y="57" text-anchor="middle" font-size="11">ItemController, DistributorController</text>
+  </g>
+
+  <g transform="translate(260,276)">
+    <rect width="235" height="72" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="235" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="117" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">3.0 StockCorrectionController</text>
+    <text x="117" y="40" text-anchor="middle" font-size="11.5">Form /stok/stok-awal &amp; /penyesuaian</text>
+    <text x="117" y="57" text-anchor="middle" font-size="11">StockService, ItemActivationService</text>
+  </g>
+
+  <g transform="translate(260,384)">
+    <rect width="235" height="72" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="235" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="117" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">4.0 StockTransactionController</text>
+    <text x="117" y="40" text-anchor="middle" font-size="11.5">Form /transaksi/{in|out}/baru</text>
+    <text x="117" y="57" text-anchor="middle" font-size="11">StockService, LedgerWriter (Locking)</text>
+  </g>
+
+  <g transform="translate(260,492)">
+    <rect width="235" height="72" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="235" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="117" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">5.0 TransactionRequestController</text>
+    <text x="117" y="40" text-anchor="middle" font-size="11.5">Halaman /permintaan-izin &amp; Lonceng</text>
+    <text x="117" y="57" text-anchor="middle" font-size="11">TransactionRequestService (Recalc)</text>
+  </g>
+
+  <g transform="translate(260,600)">
+    <rect width="235" height="72" rx="10" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="22" x2="235" y2="22" stroke="#000000" stroke-width="1.1"/>
+    <text x="117" y="16" text-anchor="middle" font-size="11.5" font-weight="bold">6.0 ReportController &amp; DomPDF</text>
+    <text x="117" y="40" text-anchor="middle" font-size="11.5">Halaman /laporan/* &amp; /unduh (PDF)</text>
+    <text x="117" y="57" text-anchor="middle" font-size="11">DailyReportService, ReportService</text>
+  </g>
+
+  <!-- Physical Data Stores (MySQL Tables) -->
+  <g transform="translate(615,72)">
+    <polyline points="265,0 0,0 0,46 265,46" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="46" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="28" text-anchor="middle" font-size="11.5" font-weight="bold">T1</text>
+    <text x="150" y="20" text-anchor="middle" font-size="11">MySQL: users, branches, sessions,</text>
+    <text x="150" y="36" text-anchor="middle" font-size="11">owner_recovery_codes</text>
+  </g>
+
+  <g transform="translate(615,180)">
+    <polyline points="265,0 0,0 0,46 265,46" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="46" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="28" text-anchor="middle" font-size="11.5" font-weight="bold">T2</text>
+    <text x="150" y="20" text-anchor="middle" font-size="11">MySQL: items, categories,</text>
+    <text x="150" y="36" text-anchor="middle" font-size="11">units, distributors</text>
+  </g>
+
+  <g transform="translate(615,288)">
+    <polyline points="265,0 0,0 0,46 265,46" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="46" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="28" text-anchor="middle" font-size="11.5" font-weight="bold">T3</text>
+    <text x="150" y="20" text-anchor="middle" font-size="11">MySQL: stock_balances, opening_stocks,</text>
+    <text x="150" y="36" text-anchor="middle" font-size="11">daily_stock_summaries</text>
+  </g>
+
+  <g transform="translate(615,396)">
+    <polyline points="265,0 0,0 0,46 265,46" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="46" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="28" text-anchor="middle" font-size="11.5" font-weight="bold">T4</text>
+    <text x="150" y="20" text-anchor="middle" font-size="11">MySQL: stock_transactions, _items,</text>
+    <text x="150" y="36" text-anchor="middle" font-size="11">stock_movements, stock_adjustments</text>
+  </g>
+
+  <g transform="translate(615,504)">
+    <polyline points="265,0 0,0 0,46 265,46" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="36" y1="0" x2="36" y2="46" stroke="#000000" stroke-width="1.2"/>
+    <text x="18" y="28" text-anchor="middle" font-size="11.5" font-weight="bold">T5</text>
+    <text x="150" y="20" text-anchor="middle" font-size="11">MySQL: transaction_requests,</text>
+    <text x="150" y="36" text-anchor="middle" font-size="11">password_reset_requests, activity_logs</text>
+  </g>
+
+  <!-- Flows -->
+  <g stroke="#000000" stroke-width="1.15" fill="none">
+    <!-- Owner -->
+    <polyline points="86,305 86,96 260,96" marker-end="url(#arrow)"/>
+    <polyline points="106,305 106,204 260,204" marker-end="url(#arrow)"/>
+    <line x1="152" y1="322" x2="260" y2="322" marker-end="url(#arrow)"/>
+    <polyline points="106,379 106,522 260,522" marker-end="url(#arrow)"/>
+    <polyline points="260,542 86,542 86,379" marker-end="url(#arrow)"/>
+    <polyline points="260,636 58,636 58,379" marker-end="url(#arrow)"/>
+
+    <!-- Processes -> Tables -->
+    <line x1="495" y1="96" x2="615" y2="96" marker-end="url(#arrow)"/>
+    <line x1="495" y1="204" x2="615" y2="204" marker-end="url(#arrow)"/>
+    <line x1="495" y1="312" x2="615" y2="312" marker-end="url(#arrow)"/>
+    <line x1="495" y1="420" x2="615" y2="420" marker-end="url(#arrow)"/>
+    <polyline points="495,406 555,406 555,324 615,324" marker-end="url(#arrow)"/>
+    <line x1="495" y1="528" x2="615" y2="528" marker-end="url(#arrow)"/>
+    <polyline points="615,432 540,432 540,624 495,624" marker-end="url(#arrow)"/>
+    <polyline points="615,332 568,332 568,644 495,644" marker-end="url(#arrow)"/>
+
+    <!-- PIC -->
+    <polyline points="1034,305 1034,50 450,50 450,60" marker-end="url(#arrow)"/>
+    <polyline points="1014,379 1014,474 450,474 450,456" marker-end="url(#arrow)"/>
+    <polyline points="1034,379 1034,578 450,578 450,564" marker-end="url(#arrow)"/>
+    <polyline points="495,654 1064,654 1064,379" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-size="10.5">
+    <text x="112" y="90">POST /masuk, /kode-pemulihan</text>
+    <text x="116" y="198">POST/PUT Master</text>
+    <text x="158" y="316">POST /stok/*</text>
+    <text x="116" y="516">POST /setujui | /tolak</text>
+    <text x="114" y="556">Badge Lonceng (HTML)</text>
+    <text x="72" y="652">HTML + Berkas PDF (A4)</text>
+
+    <text x="504" y="90">SQL Read/Write</text>
+    <text x="504" y="198">SQL Insert/Update</text>
+    <text x="504" y="306">Lock &amp; Update</text>
+    <text x="504" y="414">DB::transaction</text>
+    <text x="504" y="522">Log &amp; Status</text>
+
+    <text x="710" y="44">POST /masuk, /lupa-password (Session Token)</text>
+    <text x="720" y="468">POST /transaksi (Multi-Item)</text>
+    <text x="720" y="572">POST /ajukan-edit | /ajukan-hapus</text>
+    <text x="700" y="670">Berkas PDF Khusus Transaksi Hari Ini</text>
+  </g>
+</svg>

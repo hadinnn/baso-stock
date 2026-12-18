@@ -48,14 +48,4 @@ class UserActionController extends Controller
 
         return back()->with('success', 'Semua sesi pengguna diakhiri.');
     }
-
-    public function permissions(Request $request, User $user): RedirectResponse
-    {
-        Gate::authorize('setPermissions', $user);
-
-        $validated = $request->validate(['permissions' => ['nullable', 'array'], 'permissions.*' => ['string']]);
-        $this->accounts->setPermissions($request->user(), $user, $validated['permissions'] ?? []);
-
-        return back()->with('success', 'Izin Admin disimpan.');
-    }
 }

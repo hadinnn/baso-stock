@@ -108,16 +108,13 @@ class PasswordRecoveryTest extends TestCase
     {
         $branch = $this->branch();
         $pic = $this->user('pic', $branch, extra: ['username' => 'pegawai3']);
-        $admin = $this->user('admin', $branch);
 
         $this->actingAs($pic)->get('/kode-pemulihan')->assertForbidden();
-        $this->actingAs($admin)->get('/kode-pemulihan')->assertForbidden();
         auth()->logout();
 
         $this->post('/lupa-password', ['username' => 'pegawai3']);
         $req = PasswordResetRequest::firstOrFail();
 
-        $this->actingAs($admin)->post(route('requests.password.approve', $req))->assertForbidden();
         $this->actingAs($pic)->post(route('requests.password.approve', $req))->assertForbidden();
     }
 }

@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" font-family="Times New Roman, Georgia, serif" fill="#000000">
+  <rect width="1120" height="720" fill="#ffffff"/>
+
+  <!-- Helper style: Entity box = white rect, black border, header divider -->
+  <!-- Row 1: Master & Auth -->
+  <!-- branches -->
+  <g transform="translate(30,30)">
+    <rect width="170" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="170" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="85" y="18" text-anchor="middle" font-size="13" font-weight="bold">branches</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5">UK code</text>
+    <text x="10" y="78" font-size="11.5">name, address</text>
+    <text x="10" y="95" font-size="11.5">is_active</text>
+  </g>
+
+  <!-- users -->
+  <g transform="translate(260,30)">
+    <rect width="190" height="128" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="190" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="95" y="18" text-anchor="middle" font-size="13" font-weight="bold">users</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id</text>
+    <text x="10" y="78" font-size="11.5">UK username, name</text>
+    <text x="10" y="95" font-size="11.5">password, role</text>
+    <text x="10" y="112" font-size="11.5">is_active, locked_until</text>
+  </g>
+
+  <!-- distributors -->
+  <g transform="translate(520,30)">
+    <rect width="170" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="170" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="85" y="18" text-anchor="middle" font-size="13" font-weight="bold">distributors</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5">UK name</text>
+    <text x="10" y="78" font-size="11.5">location, contact</text>
+    <text x="10" y="95" font-size="11.5">is_active</text>
+  </g>
+
+  <!-- categories -->
+  <g transform="translate(740,30)">
+    <rect width="150" height="74" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="150" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="75" y="18" text-anchor="middle" font-size="13" font-weight="bold">categories</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5">UK name (Bahan/Plastik)</text>
+  </g>
+
+  <!-- units -->
+  <g transform="translate(930,30)">
+    <rect width="160" height="74" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="160" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="80" y="18" text-anchor="middle" font-size="13" font-weight="bold">units</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5">UK name, abbreviation</text>
+  </g>
+
+  <!-- Row 2: items & stock state -->
+  <!-- items -->
+  <g transform="translate(740,180)">
+    <rect width="200" height="126" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="200" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="100" y="18" text-anchor="middle" font-size="13" font-weight="bold">items</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> category_id, unit_id</text>
+    <text x="10" y="78" font-size="11.5"><tspan font-weight="bold">FK</tspan> distributor_id</text>
+    <text x="10" y="95" font-size="11.5">UK name, allow_decimal</text>
+    <text x="10" y="112" font-size="11.5">is_active</text>
+  </g>
+
+  <!-- stock_balances -->
+  <g transform="translate(30,220)">
+    <rect width="185" height="110" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="185" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="92" y="18" text-anchor="middle" font-size="13" font-weight="bold">stock_balances</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, item_id (UK)</text>
+    <text x="10" y="78" font-size="11.5">quantity, min_stock</text>
+    <text x="10" y="95" font-size="11.5">is_active</text>
+  </g>
+
+  <!-- daily_stock_summaries -->
+  <g transform="translate(260,220)">
+    <rect width="215" height="126" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="215" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="107" y="18" text-anchor="middle" font-size="13" font-weight="bold">daily_stock_summaries</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, item_id</text>
+    <text x="10" y="78" font-size="11.5">summary_date, opening_qty</text>
+    <text x="10" y="95" font-size="11.5">total_in/out, count_in/out</text>
+    <text x="10" y="112" font-size="11.5">total_adjustment, closing_qty</text>
+  </g>
+
+  <!-- opening_stocks -->
+  <g transform="translate(515,220)">
+    <rect width="175" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="175" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="87" y="18" text-anchor="middle" font-size="13" font-weight="bold">opening_stocks</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, item_id</text>
+    <text x="10" y="78" font-size="11.5">quantity, source</text>
+    <text x="10" y="95" font-size="11.5"><tspan font-weight="bold">FK</tspan> recorded_by</text>
+  </g>
+
+  <!-- Row 3: Transactions & Ledger -->
+  <!-- stock_transactions -->
+  <g transform="translate(30,410)">
+    <rect width="205" height="126" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="205" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="102" y="18" text-anchor="middle" font-size="13" font-weight="bold">stock_transactions</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, recorded_by</text>
+    <text x="10" y="78" font-size="11.5">UK transaction_no, type</text>
+    <text x="10" y="95" font-size="11.5">transacted_at, recorded_at</text>
+    <text x="10" y="112" font-size="11.5">counterparty, receiver, status</text>
+  </g>
+
+  <!-- stock_transaction_items -->
+  <g transform="translate(290,410)">
+    <rect width="195" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="195" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="97" y="18" text-anchor="middle" font-size="13" font-weight="bold">stock_transaction_items</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> stock_transaction_id</text>
+    <text x="10" y="78" font-size="11.5"><tspan font-weight="bold">FK</tspan> item_id</text>
+    <text x="10" y="95" font-size="11.5">quantity, unit_abbreviation</text>
+  </g>
+
+  <!-- stock_movements -->
+  <g transform="translate(540,410)">
+    <rect width="205" height="126" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="205" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="102" y="18" text-anchor="middle" font-size="13" font-weight="bold">stock_movements</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, item_id</text>
+    <text x="10" y="78" font-size="11.5">movement_type, qty_change</text>
+    <text x="10" y="95" font-size="11.5">balance_before, balance_after</text>
+    <text x="10" y="112" font-size="11.5"><tspan font-weight="bold">FK</tspan> tx_item/adj/opening_id</text>
+  </g>
+
+  <!-- stock_adjustments -->
+  <g transform="translate(800,410)">
+    <rect width="195" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="195" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="97" y="18" text-anchor="middle" font-size="13" font-weight="bold">stock_adjustments</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, item_id</text>
+    <text x="10" y="78" font-size="11.5">kind, system/counted/diff</text>
+    <text x="10" y="95" font-size="11.5">reason, <tspan font-weight="bold">FK</tspan> adjusted_by</text>
+  </g>
+
+  <!-- Row 4: Approval, Recovery, Audit -->
+  <!-- transaction_requests -->
+  <g transform="translate(30,580)">
+    <rect width="230" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="230" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="115" y="18" text-anchor="middle" font-size="13" font-weight="bold">transaction_requests</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> branch_id, stock_transaction_id</text>
+    <text x="10" y="78" font-size="11.5">action (edit/delete), status, reason</text>
+    <text x="10" y="95" font-size="11.5"><tspan font-weight="bold">FK</tspan> requested_by, reviewed_by</text>
+  </g>
+
+  <!-- password_reset_requests -->
+  <g transform="translate(305,580)">
+    <rect width="225" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="225" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="112" y="18" text-anchor="middle" font-size="13" font-weight="bold">password_reset_requests</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> user_id, branch_id, reviewed_by</text>
+    <text x="10" y="78" font-size="11.5">UK token_hash, status</text>
+    <text x="10" y="95" font-size="11.5">expires_at, completed_at</text>
+  </g>
+
+  <!-- owner_recovery_codes -->
+  <g transform="translate(575,580)">
+    <rect width="210" height="90" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="210" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="105" y="18" text-anchor="middle" font-size="13" font-weight="bold">owner_recovery_codes</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> user_id</text>
+    <text x="10" y="78" font-size="11.5">code_hash, used_at</text>
+  </g>
+
+  <!-- activity_logs -->
+  <g transform="translate(830,580)">
+    <rect width="210" height="108" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+    <line x1="0" y1="26" x2="210" y2="26" stroke="#000000" stroke-width="1.2"/>
+    <text x="105" y="18" text-anchor="middle" font-size="13" font-weight="bold">activity_logs</text>
+    <text x="10" y="44" font-size="11.5"><tspan font-weight="bold">PK</tspan> id</text>
+    <text x="10" y="61" font-size="11.5"><tspan font-weight="bold">FK</tspan> user_id, branch_id</text>
+    <text x="10" y="78" font-size="11.5">action, subject_type/id</text>
+    <text x="10" y="95" font-size="11.5">description, ip_address</text>
+  </g>
+
+  <!-- Key Relationships (Crow's Foot / Cardinality) -->
+  <g stroke="#000000" stroke-width="1.15" fill="none">
+    <!-- branches -> users -->
+    <line x1="200" y1="80" x2="260" y2="80"/>
+    <!-- branches -> stock_balances -->
+    <line x1="115" y1="138" x2="115" y2="220"/>
+    <!-- branches -> stock_transactions -->
+    <polyline points="60,138 60,190 14,190 14,465 30,465"/>
+    <!-- categories -> items -->
+    <line x1="815" y1="104" x2="815" y2="180"/>
+    <!-- units -> items -->
+    <polyline points="1010,104 1010,235 940,235"/>
+    <!-- distributors -> items -->
+    <polyline points="605,138 605,198 740,198"/>
+    <!-- items -> opening_stocks -->
+    <line x1="740" y1="265" x2="690" y2="265"/>
+    <!-- items -> stock_adjustments -->
+    <line x1="875" y1="306" x2="875" y2="410"/>
+    <!-- stock_transactions -> stock_transaction_items -->
+    <line x1="235" y1="464" x2="290" y2="464"/>
+    <!-- stock_transaction_items -> stock_movements -->
+    <line x1="485" y1="464" x2="540" y2="464"/>
+    <!-- stock_adjustments -> stock_movements -->
+    <line x1="800" y1="464" x2="745" y2="464"/>
+    <!-- stock_transactions -> transaction_requests -->
+    <line x1="132" y1="536" x2="132" y2="580"/>
+    <!-- opening_stocks -> stock_movements -->
+    <line x1="605" y1="328" x2="605" y2="410"/>
+  </g>
+
+  <!-- Cardinality labels -->
+  <g font-size="10.5" fill="#000000">
+    <text x="206" y="75">1</text><text x="242" y="75">0..*</text>
+    <text x="120" y="152">1</text><text x="120" y="212">0..*</text>
+    <text x="820" y="118">1</text><text x="820" y="172">0..*</text>
+    <text x="990" y="118">1</text><text x="945" y="230">0..*</text>
+    <text x="610" y="152">1</text><text x="716" y="193">0..*</text>
+    <text x="240" y="458">1</text><text x="268" y="458">1..*</text>
+    <text x="490" y="458">1</text><text x="515" y="458">1..2</text>
+    <text x="786" y="458">1</text><text x="750" y="458">0..1</text>
+    <text x="137" y="550">1</text><text x="137" y="574">0..*</text>
+    <text x="880" y="320">1</text><text x="880" y="403">0..*</text>
+  </g>
+</svg>
